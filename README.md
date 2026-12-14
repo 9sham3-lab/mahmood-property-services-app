@@ -1,6 +1,6 @@
 # Mahmood Property Services app
 
-Jobs, customers, quotes, invoices, expenses, pricing, calculators and the kitchen planner in one app.
+Jobs, diary, customers, payments, quotes, invoices, expenses, shopping lists, reports and tax, certificates, reviews, pricing, calculators and the kitchen and bathroom planners in one app.
 It runs in the phone's browser and can be installed on the home screen like a normal app.
 
 ## What is in this folder
