@@ -7,7 +7,8 @@ It runs in the phone's browser and can be installed on the home screen like a no
 
 | File | What it is |
 |---|---|
-| `index.html` | The whole app (all the code is in this one file) |
+| `index.html` | The app itself |
+| `lib/` | The 3D code behind Photo render in the planners |
 | `manifest.webmanifest` | Tells the phone this can be installed, and gives its name and colours |
 | `sw.js` | Lets the app open quickly and work without a signal |
 | `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` | The home screen icons (your logo's house) |
@@ -27,7 +28,7 @@ You need a free GitHub account (github.com). This works from a computer or from 
 
 ### 2. Upload the files
 1. In the repository, tap **Add file** then **Upload files**.
-2. Select every file from this folder (`index.html`, `manifest.webmanifest`, `sw.js`, the four `.png` icons and `README.md`).
+2. Select every file from this folder (`index.html`, `manifest.webmanifest`, `sw.js`, the four `.png` icons, `README.md` and the `lib` folder).
 3. Scroll down and tap **Commit changes**.
 
 Do **not** upload `Mahmood-data-backup-PRIVATE.json`. That file contains your customers and invoices. It is only for your own phone.

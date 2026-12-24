@@ -1,7 +1,8 @@
 // Service worker: lets the app open instantly and work without a signal.
 // Your data is stored on the phone, not here. This file only stores the app's own files.
-const CACHE = 'mahmood-app-v3';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE = 'mahmood-app-v4';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
+  './lib/three.module.min.js', './lib/three-mesh-bvh.module.js', './lib/three-gpu-pathtracer.module.js', './lib/Pass.js'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
