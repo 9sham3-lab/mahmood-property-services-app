@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mahmood">
-<meta name="claude:search" content="Business app for a property maintenance company, with tabs for jobs, diary, customers, quotes, invoices, payments, expenses, reports and certificates. Includes a site measure-up form for kitchens and bathrooms that sets the room size in a kitchen and bathroom planner with 2D plan and 3D view. White and gold, made for phones.">
+<meta name="claude:search" content="Business app for a property maintenance company, with tabs for jobs, diary, customers, quotes, invoices, payments, expenses, reports and certificates. Includes a site measure-up form for kitchens and bathrooms that sets the room size in a kitchen and bathroom planner with 2D plan, 3D view and a worktop cut list. Works out a price from a design and makes a PDF proposal for the customer. White and gold, made for phones.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1051,11 +1051,34 @@ button,input,select{font:inherit;color:inherit}
 #ord td small{display:block;color:#6B6C70;font-size:13px}
 #ord .ot{font-weight:700;margin:14px 0 4px}
 #ord .on{font-size:13px;color:#6B6C70;margin:0}
-#ordBar{position:fixed;left:0;right:0;bottom:0;z-index:67;background:#222;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#ordBar p{margin:0;flex:1 1 100%;font-size:14px;min-height:0}
-#ordBar p:empty{display:none}
-#ordBar button{border:0;border-radius:8px;padding:10px 14px;font-weight:700;font-size:15px;cursor:pointer;background:#444;color:#fff;min-height:44px}
-#ordBar .go{background:#C39A2D;color:#1F1F21}
+#wt{position:fixed;top:0;left:0;right:0;bottom:0;z-index:66;background:#fff;color:#222;overflow:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 0}
+#wt[hidden],#wtBar[hidden]{display:none}
+#wtBody{max-width:760px;margin:0 auto}
+#wt .oh{display:flex;align-items:center;gap:12px;border-bottom:4px solid #C39A2D;padding-bottom:8px;margin-bottom:10px}
+#wt .oh img{height:46px;width:auto}
+#wt .oh div{margin-left:auto;text-align:right}
+#wt .oh h2{font-family:var(--head);font-weight:500;font-size:24px;margin:0;color:#58595B}
+#wt .oh p{margin:0;font-size:14px;color:#444}
+#wt h3{font-family:var(--head);font-weight:500;font-size:20px;margin:16px 0 4px;color:#58595B}
+#wt .of{background:#F6F3EA;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:16px}
+#wt .of div{padding:2px 0}
+#wt .on{font-size:14px;color:#6B6C70;margin:4px 0}
+#wt .wtset{align-items:end}
+#wt .wtplan{display:block;width:100%;height:auto;max-height:60vh;margin:0 auto}
+#wt .wtpc{display:block;width:100%;height:auto;margin:6px 0}
+#wt svg text{font-family:var(--body)}
+#wt .wtp{border:1px solid #DDDBD5;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:16px}
+#wt .wth{display:flex;justify-content:space-between;gap:12px;font-size:19px}
+#wt .wtc{border-top:1px solid #E4E2DC;margin-top:8px;padding-top:8px}
+#wt .wtl{margin:0;padding:6px 0;border-bottom:1px solid #E4E2DC}
+#wt .wtin{display:flex;gap:10px;margin-top:6px}
+#wt .wtin label{flex:1 1 0;min-width:0;font-size:14px;color:#6B6C70}
+#wt .wtin input{display:block;width:100%;min-height:44px;padding:8px 10px;border:1.5px solid #DDDBD5;border-radius:7px;background:#fff;color:#222;font-size:16px}
+#ordBar,#wtBar{position:fixed;left:0;right:0;bottom:0;z-index:67;background:#222;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#ordBar p,#wtBar p{margin:0;flex:1 1 100%;font-size:14px;min-height:0}
+#ordBar p:empty,#wtBar p:empty{display:none}
+#ordBar button,#wtBar button{border:0;border-radius:8px;padding:10px 14px;font-weight:700;font-size:15px;cursor:pointer;background:#444;color:#fff;min-height:44px}
+#ordBar .go,#wtBar .go{background:#C39A2D;color:#1F1F21}
 #dsg{position:fixed;top:0;left:0;right:0;bottom:0;z-index:65;background:var(--bg);color:var(--text);overflow:auto;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 #dsg[hidden]{display:none}
 .dwrap{max-width:720px;margin:0 auto;padding:16px}
@@ -1210,7 +1233,7 @@ main{max-width:900px;margin:0 auto;padding:16px}
   <section class="panel">
     <h2>Summary</h2>
     <div class="sum" id="summary"></div>
-    <div class="btns" style="margin-top:10px"><button type="button" class="btn primary" id="ordBtn">Order list</button></div>
+    <div class="btns" style="margin-top:10px"><button type="button" class="btn primary" id="qtBtn">Automatic quote</button><button type="button" class="btn primary" id="propBtn">Customer proposal</button><button type="button" class="btn primary" id="ordBtn">Order list</button><button type="button" class="btn primary" id="wtBtn">Worktop cut list</button></div>
   </section>
 
   <div class="btns"><button type="button" class="btn ghost" id="newPlan">Start a new plan</button></div>
@@ -1222,6 +1245,13 @@ main{max-width:900px;margin:0 auto;padding:16px}
   <button type="button" class="go" id="ordShare">Share list</button>
   <button type="button" id="ordHide">Hide this bar</button>
   <button type="button" id="ordClose">Close</button>
+</div>
+<div id="wt" hidden><div id="wtBody"></div><div style="height:110px"></div></div>
+<div id="wtBar" hidden>
+  <p id="wtMsg" role="status"></p>
+  <button type="button" class="go" id="wtShare">Share list</button>
+  <button type="button" id="wtHide">Hide this bar</button>
+  <button type="button" id="wtClose">Close</button>
 </div>
 <div id="dsg" hidden>
   <div class="dwrap">
@@ -1245,7 +1275,7 @@ main{max-width:900px;margin:0 auto;padding:16px}
       <button type="button" id="v3Out" aria-label="Zoom out">&minus;</button><button type="button" id="v3In" aria-label="Zoom in">+</button>
     </div>
     <div class="row">
-      <button type="button" id="v3ColBtn" aria-pressed="false">Colours</button><button type="button" id="v3Qual">Quality: Standard</button><button type="button" id="v3Photo" aria-pressed="false">Photo render</button>
+      <button type="button" id="v3ColBtn" aria-pressed="false">Colours</button><button type="button" id="v3Qual">Quality: Standard</button><button type="button" id="v3Photo" aria-pressed="false">Photo render</button><button type="button" id="v3Prop">Add to proposal</button>
       <label><input type="checkbox" id="v3wall" checked> Wall units</label>
       <button type="button" class="go" id="v3Hide">Hide this bar</button><button type="button" class="no" id="v3Close">Close</button>
     </div>
@@ -1462,7 +1492,7 @@ main{max-width:900px;margin:0 auto;padding:16px}
   <section class="panel">
     <h2>Summary</h2>
     <div class="sum" id="summary"></div>
-    <div class="btns" style="margin-top:10px"><button type="button" class="btn primary" id="ordBtn">Order list</button></div>
+    <div class="btns" style="margin-top:10px"><button type="button" class="btn primary" id="qtBtn">Automatic quote</button><button type="button" class="btn primary" id="propBtn">Customer proposal</button><button type="button" class="btn primary" id="ordBtn">Order list</button></div>
   </section>
 
   <section class="panel" id="prPanel">
@@ -1506,7 +1536,7 @@ main{max-width:900px;margin:0 auto;padding:16px}
       <button type="button" id="v3Out" aria-label="Zoom out">&minus;</button><button type="button" id="v3In" aria-label="Zoom in">+</button>
     </div>
     <div class="row">
-      <button type="button" id="v3ColBtn" aria-pressed="false">Colours</button><button type="button" id="v3Qual">Quality: Standard</button><button type="button" id="v3Photo" aria-pressed="false">Photo render</button>
+      <button type="button" id="v3ColBtn" aria-pressed="false">Colours</button><button type="button" id="v3Qual">Quality: Standard</button><button type="button" id="v3Photo" aria-pressed="false">Photo render</button><button type="button" id="v3Prop">Add to proposal</button>
       <label><input type="checkbox" id="v3wall" checked> Wall items</label>
       <button type="button" class="go" id="v3Hide">Hide this bar</button><button type="button" class="no" id="v3Close">Close</button>
     </div>
@@ -2373,6 +2403,273 @@ details.box summary{font-family:var(--head);font-size:19px;cursor:pointer}
 <div class="toast" hidden role="status"></div>
 
 </div></template>
+<template id="tpl-quo"><style>:host{display:block;
+  --bg:#F6F6F4; --surface:#FFFFFF; --text:#2A2A2C; --muted:#6B6C70; --line:#DDDBD5;
+  --gold:#C39A2D; --gold-deep:#8F6C13; --charcoal:#58595B; --field:#FFFFFF; --danger:#B3261E; --ok:#2F7A4B; --warn:#9A6200;
+  --head:'Oswald','Arial Narrow',Impact,sans-serif;
+  --body:'Source Sans 3','Segoe UI',Roboto,Arial,sans-serif;
+  color-scheme:light;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+.modroot{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:720px;margin:0 auto;padding:16px 16px 96px}
+h1.pg{font-family:var(--head);font-weight:500;font-size:28px;margin:0 0 10px}
+.f{display:block;margin-bottom:10px}
+.f span{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:3px}
+.f input,.f select,.f textarea{width:100%;padding:10px 11px;border:1.5px solid var(--line);border-radius:7px;background:var(--field)}
+.f textarea{min-height:80px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.btn{border:0;border-radius:8px;padding:12px 18px;font-weight:700;cursor:pointer;font-size:16px;text-decoration:none;display:inline-block;text-align:center}
+.btn.primary{background:var(--gold);color:#1F1F21}
+.btn.ghost{background:transparent;border:1.5px solid var(--charcoal);color:var(--text)}
+.btn.danger{background:transparent;border:1.5px solid var(--danger);color:var(--danger)}
+.btn.small{padding:7px 11px;font-size:15px}
+.btn[disabled]{opacity:.5;cursor:default}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.hint{font-size:14px;color:var(--muted);margin:4px 0 0}
+.note{font-size:13px;color:var(--muted);margin:6px 0 0}
+.empty{color:var(--muted);padding:14px 0;text-align:center;margin:0}
+.err{color:var(--danger);font-weight:600;margin:6px 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;border-left:5px solid var(--line)}
+.card .lbl{font-size:14px;font-weight:600;color:var(--muted)}
+.card .val{font-family:var(--head);font-weight:500;font-size:28px;line-height:1.15;margin-top:2px}
+.card .sub{font-size:13px;color:var(--muted)}
+.card.gold{border-left-color:var(--gold)}.card.green{border-left-color:var(--ok)}
+.card.red{border-left-color:var(--danger)}.card.red .val{color:var(--danger)}.card.blue{border-left-color:#3B7BAA}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.panel h2{font-family:var(--head);font-weight:500;font-size:21px;margin:0 0 8px}
+.panel h3{font-family:var(--head);font-weight:500;font-size:18px;margin:14px 0 6px;color:var(--charcoal)}
+.item{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 2px}
+button.item{cursor:pointer}
+.item:last-child{border-bottom:0}
+.item .t{min-width:0;flex:1}
+.item .t small{display:block;color:var(--muted);font-size:13px}
+.item .a{font-weight:700;white-space:nowrap;text-align:right}
+.item .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.tag{display:inline-block;border-radius:6px;padding:0 7px;font-size:12px;font-weight:700;margin-right:6px;background:var(--bg);border:1px solid var(--line);vertical-align:1px}
+.tag.red{background:var(--danger);border-color:var(--danger);color:#fff}
+.tag.amber{background:#F4E2B8;border-color:#E2C16F;color:#6B4A00}
+.tag.green{background:#DDEEE3;border-color:#B5D8C2;color:#1F5A37}
+.tag.blue{background:#DCE8F2;border-color:#B4CDE2;color:#21496B}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--surface);border-radius:18px;padding:6px 13px;font-weight:600;cursor:pointer;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--charcoal);border-color:var(--charcoal);color:#fff}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row small{display:block;color:var(--muted);font-size:13px}
+.row b{white-space:nowrap}
+.row.tot{border-top:2px solid var(--charcoal);border-bottom:0;font-weight:700}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:10;box-shadow:0 3px 10px rgba(0,0,0,.3);padding:14px 22px}
+.sheet{position:fixed;top:0;left:0;right:0;bottom:0;z-index:30;background:rgba(0,0,0,.55);overflow:auto}
+.sheet[hidden]{display:none}
+.sheet-in{background:var(--surface);max-width:600px;margin:0 auto;min-height:100%;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.sheet-in h2{font-family:var(--head);font-weight:500;font-size:26px;margin:0 0 10px}
+.sheet-in h3{font-family:var(--head);font-weight:500;font-size:19px;margin:18px 0 6px;color:var(--charcoal)}
+.msgbox{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap;font-size:15px;margin:6px 0 10px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:#2A2A2C;color:#fff;padding:10px 16px;border-radius:8px;z-index:40;font-weight:600;max-width:90vw}
+.toast[hidden]{display:none}
+.check{display:flex;gap:8px;align-items:flex-start;margin:6px 0 10px;font-size:15px}
+.check input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
+details.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+details.box summary{font-family:var(--head);font-size:19px;cursor:pointer}
+@media (max-width:420px){.row3{grid-template-columns:1fr 1fr}.card .val{font-size:24px}}
+.sheet{z-index:92;background:var(--bg)}
+.sheet-in{max-width:720px;background:var(--bg)}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.phead h2{margin:0}
+.warnbox{background:#F4E2B8;border:1px solid #E2C16F;color:#4F3600;border-radius:10px;padding:10px 12px;margin:12px 0;font-size:15px}
+.warnbox p{margin:0 0 6px}.warnbox p:last-child{margin:0}
+#top:empty+section{margin-top:12px}
+#opts .check{margin:0;padding:7px 0;border-bottom:1px solid var(--line)}
+#opts .check:last-child{border-bottom:0}
+#opts small,.ln small,#sums small{display:block;color:var(--muted);font-size:13px}
+.gh{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.gh b{white-space:nowrap}
+.ln{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:9px 0;cursor:pointer}
+.ln .t{flex:1;min-width:0}.ln .a{white-space:nowrap;font-weight:700}
+.ln.zero{opacity:.55}
+.ed{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 10px}
+details.box summary small{font-family:var(--body);font-size:14px;color:var(--muted);display:block}
+.foot{position:sticky;bottom:0;background:var(--charcoal);color:#fff;margin:14px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.foot p{margin:0 0 4px;font-weight:600}.foot p:empty{display:none}
+.qbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.qbar strong{font-family:var(--head);font-weight:500;font-size:28px;line-height:1.1}
+.sheet-in{padding-bottom:0}
+[hidden]{display:none!important}
+.ed .row2{align-items:end}
+</style><div class="modroot">
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="qTitle" hidden><div class="sheet-in">
+  <div class="phead"><h2 id="qTitle">Automatic quote</h2><button type="button" class="btn ghost small" id="close">Close</button></div>
+  <p class="hint" id="which"></p>
+  <div id="top"></div>
+  <section class="panel">
+    <h2>What's in the price</h2>
+    <div id="opts"></div>
+  </section>
+  <div id="groups"></div>
+  <div class="btns" style="margin:0 0 14px"><button type="button" class="btn ghost small" data-add="mat">Add material</button><button type="button" class="btn ghost small" data-add="ex">Add other cost</button><button type="button" class="btn ghost small" data-add="lab">Add labour</button></div>
+  <details class="box" id="rates">
+    <summary>Your rates <small id="ratesSum"></small></summary>
+    <div class="row2" style="margin-top:10px">
+      <label class="f"><span>Hourly rate (£)</span><input id="rate" inputmode="decimal" autocomplete="off"></label>
+      <label class="f"><span>Hours in a working day</span><input id="hpd" inputmode="decimal" autocomplete="off"></label>
+      <label class="f"><span>Materials markup (%)</span><input id="mark" inputmode="decimal" autocomplete="off"></label>
+      <label class="f"><span>Contingency (%)</span><input id="cont" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <label class="f"><span>Round price up to</span><select id="round"><option value="0">No rounding</option><option value="5">Next £5</option><option value="10">Next £10</option><option value="25">Next £25</option><option value="50">Next £50</option></select></label>
+    <p class="hint">These are the same rates as in your Pricing tab. Changing one here changes it there too.</p>
+  </details>
+  <section class="panel">
+    <h2>How the price adds up</h2>
+    <div id="sums"></div>
+    <label class="check" style="margin-top:10px"><input type="checkbox" id="vat"><span>Add VAT at 20%</span></label>
+  </section>
+  <section class="panel">
+    <h2>Use this price</h2>
+    <div class="btns"><button type="button" class="btn primary" id="toProp">Put on the proposal</button><button type="button" class="btn ghost" id="toDoc">Make a quote document</button><button type="button" class="btn ghost" id="toJob">Send to Jobs</button></div>
+    <label class="check" style="margin-top:12px"><input type="checkbox" id="split"><span>On the quote document, split the price into parts (units, worktops, fitting and so on)</span></label>
+    <p class="hint">Your costs, markup and contingency are never shown to the customer.</p>
+  </section>
+  <div class="foot"><p id="msg" role="status"></p><div class="qbar"><span id="barLbl">Price</span><strong id="barVal"></strong></div></div>
+</div></div>
+</div>
+</template>
+<template id="tpl-prop"><style>:host{display:block;
+  --bg:#F6F6F4; --surface:#FFFFFF; --text:#2A2A2C; --muted:#6B6C70; --line:#DDDBD5;
+  --gold:#C39A2D; --gold-deep:#8F6C13; --charcoal:#58595B; --field:#FFFFFF; --danger:#B3261E; --ok:#2F7A4B; --warn:#9A6200;
+  --head:'Oswald','Arial Narrow',Impact,sans-serif;
+  --body:'Source Sans 3','Segoe UI',Roboto,Arial,sans-serif;
+  color-scheme:light;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+.modroot{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:720px;margin:0 auto;padding:16px 16px 96px}
+h1.pg{font-family:var(--head);font-weight:500;font-size:28px;margin:0 0 10px}
+.f{display:block;margin-bottom:10px}
+.f span{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:3px}
+.f input,.f select,.f textarea{width:100%;padding:10px 11px;border:1.5px solid var(--line);border-radius:7px;background:var(--field)}
+.f textarea{min-height:80px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.btn{border:0;border-radius:8px;padding:12px 18px;font-weight:700;cursor:pointer;font-size:16px;text-decoration:none;display:inline-block;text-align:center}
+.btn.primary{background:var(--gold);color:#1F1F21}
+.btn.ghost{background:transparent;border:1.5px solid var(--charcoal);color:var(--text)}
+.btn.danger{background:transparent;border:1.5px solid var(--danger);color:var(--danger)}
+.btn.small{padding:7px 11px;font-size:15px}
+.btn[disabled]{opacity:.5;cursor:default}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.hint{font-size:14px;color:var(--muted);margin:4px 0 0}
+.note{font-size:13px;color:var(--muted);margin:6px 0 0}
+.empty{color:var(--muted);padding:14px 0;text-align:center;margin:0}
+.err{color:var(--danger);font-weight:600;margin:6px 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;border-left:5px solid var(--line)}
+.card .lbl{font-size:14px;font-weight:600;color:var(--muted)}
+.card .val{font-family:var(--head);font-weight:500;font-size:28px;line-height:1.15;margin-top:2px}
+.card .sub{font-size:13px;color:var(--muted)}
+.card.gold{border-left-color:var(--gold)}.card.green{border-left-color:var(--ok)}
+.card.red{border-left-color:var(--danger)}.card.red .val{color:var(--danger)}.card.blue{border-left-color:#3B7BAA}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.panel h2{font-family:var(--head);font-weight:500;font-size:21px;margin:0 0 8px}
+.panel h3{font-family:var(--head);font-weight:500;font-size:18px;margin:14px 0 6px;color:var(--charcoal)}
+.item{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 2px}
+button.item{cursor:pointer}
+.item:last-child{border-bottom:0}
+.item .t{min-width:0;flex:1}
+.item .t small{display:block;color:var(--muted);font-size:13px}
+.item .a{font-weight:700;white-space:nowrap;text-align:right}
+.item .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.tag{display:inline-block;border-radius:6px;padding:0 7px;font-size:12px;font-weight:700;margin-right:6px;background:var(--bg);border:1px solid var(--line);vertical-align:1px}
+.tag.red{background:var(--danger);border-color:var(--danger);color:#fff}
+.tag.amber{background:#F4E2B8;border-color:#E2C16F;color:#6B4A00}
+.tag.green{background:#DDEEE3;border-color:#B5D8C2;color:#1F5A37}
+.tag.blue{background:#DCE8F2;border-color:#B4CDE2;color:#21496B}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--surface);border-radius:18px;padding:6px 13px;font-weight:600;cursor:pointer;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--charcoal);border-color:var(--charcoal);color:#fff}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row small{display:block;color:var(--muted);font-size:13px}
+.row b{white-space:nowrap}
+.row.tot{border-top:2px solid var(--charcoal);border-bottom:0;font-weight:700}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:10;box-shadow:0 3px 10px rgba(0,0,0,.3);padding:14px 22px}
+.sheet{position:fixed;top:0;left:0;right:0;bottom:0;z-index:30;background:rgba(0,0,0,.55);overflow:auto}
+.sheet[hidden]{display:none}
+.sheet-in{background:var(--surface);max-width:600px;margin:0 auto;min-height:100%;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.sheet-in h2{font-family:var(--head);font-weight:500;font-size:26px;margin:0 0 10px}
+.sheet-in h3{font-family:var(--head);font-weight:500;font-size:19px;margin:18px 0 6px;color:var(--charcoal)}
+.msgbox{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap;font-size:15px;margin:6px 0 10px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:#2A2A2C;color:#fff;padding:10px 16px;border-radius:8px;z-index:40;font-weight:600;max-width:90vw}
+.toast[hidden]{display:none}
+.check{display:flex;gap:8px;align-items:flex-start;margin:6px 0 10px;font-size:15px}
+.check input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
+details.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+details.box summary{font-family:var(--head);font-size:19px;cursor:pointer}
+@media (max-width:420px){.row3{grid-template-columns:1fr 1fr}.card .val{font-size:24px}}
+.sheet{z-index:90;background:var(--bg)}
+.sheet-in{max-width:720px;background:var(--bg)}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.phead h2{margin:0}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:10px 0}
+.pic{border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--surface);min-width:0}
+.pic img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#EFECE5;border-radius:6px;margin-bottom:8px}
+.pic input{width:100%;padding:8px 9px;border:1.5px solid var(--line);border-radius:7px;background:var(--field)}
+.pic .btns{margin-top:8px}
+.pic .tag{display:inline-block;margin:6px 0 0}
+.busy{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+.busy[hidden]{display:none}
+.busy div.box{background:var(--surface);border-radius:12px;padding:20px;max-width:380px;width:100%}
+.busy p{margin:0 0 8px;font-weight:600}
+.busy p.hint{font-weight:400;margin-bottom:12px}
+progress{width:100%;height:12px;accent-color:var(--gold);margin-bottom:12px}
+.foot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));margin-top:14px}
+.foot p{margin:0 0 8px;font-weight:600}
+.foot p:empty{display:none}
+#send:not(:empty){margin-top:10px}
+[hidden]{display:none!important}
+</style><div class="modroot">
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden><div class="sheet-in">
+  <div class="phead"><h2 id="pTitle">Customer proposal</h2><button type="button" class="btn ghost small" id="close">Close</button></div>
+  <p class="hint" id="which"></p>
+  <section class="panel" style="margin-top:12px">
+    <h2>Pictures</h2>
+    <p class="hint" id="noPics">No pictures yet. If you add none, the three standard views are put in for you.</p>
+    <div class="pics" id="pics"></div>
+    <div class="btns"><button type="button" class="btn ghost small" id="std">Add 3 standard views</button></div>
+    <p class="hint" style="margin:12px 0 6px">Photo renders look more real but take longer. Pick a view:</p>
+    <div class="btns"><button type="button" class="btn ghost small" data-photo="corner">Photo, corner</button><button type="button" class="btn ghost small" data-photo="front">Photo, straight on</button><button type="button" class="btn ghost small" data-photo="inside">Photo, from inside</button></div>
+    <p class="hint">For your own angle, open 3D view, turn the room how you like it and tap Add to proposal.</p>
+  </section>
+  <section class="panel">
+    <h2>Details</h2>
+    <label class="f"><span>Customer name</span><input id="name" list="custs" autocomplete="off"></label><datalist id="custs"></datalist>
+    <label class="f"><span>Customer address</span><textarea id="addr" style="min-height:64px"></textarea></label>
+    <label class="f"><span>Opening message</span><textarea id="intro"></textarea></label>
+    <div class="row2">
+      <label class="f"><span>Price in £ (blank leaves it out)</span><input id="price" inputmode="decimal" autocomplete="off"></label>
+      <label class="f"><span>What the price covers</span><input id="priceNote" autocomplete="off" placeholder="e.g. supply and fit"></label>
+    </div>
+    <div class="btns" style="margin-bottom:12px"><button type="button" class="btn ghost small" id="fromQuote">Work out the price for me</button></div>
+    <label class="f"><span>Notes at the end</span><textarea id="notes"></textarea></label>
+    <label class="check"><input type="checkbox" id="oPlan"><span>Include the floor plan with its sizes</span></label>
+    <label class="check"><input type="checkbox" id="oList"><span>Include the list of units and fittings</span></label>
+    <label class="check"><input type="checkbox" id="oSizes"><span>Show sizes in that list</span></label>
+  </section>
+  <div class="foot"><p id="msg" role="status"></p>
+    <div class="btns"><button type="button" class="btn primary" id="save">Save as PDF</button><button type="button" class="btn ghost" id="share" hidden>Share PDF</button></div>
+    <div id="send"></div>
+  </div>
+</div></div>
+<div class="busy" id="busy" role="alertdialog" aria-labelledby="bMsg" hidden><div class="box">
+  <p id="bMsg"></p><p class="hint" id="bHint"></p><progress id="bBar" max="1" value="0"></progress>
+  <div class="btns"><button type="button" class="btn primary small" id="bUse" hidden>Use it now</button><button type="button" class="btn ghost small" id="bStop">Cancel</button></div>
+</div></div>
+</div>
+</template>
 <template id="tpl-meas"><style>
 :host{display:block;
   --bg:#F6F6F4; --surface:#FFFFFF; --text:#2A2A2C; --muted:#6B6C70; --line:#DDDBD5;
@@ -3376,7 +3673,7 @@ MODS.pr=(function(R,RB){
 
   var S={rate:'25',hpd:'8',mark:'20',cont:'10',round:'0',markEx:false,cis:'0'};
   var J={id:'',name:'',time:'',unit:'h',work:'1',mats:[{d:'',c:''}],exs:[],vat:false,notes:''};
-  var saved=[],store={db:null,uid:null},pendDel=null;
+  var saved=[],store={db:null,uid:null},pendDel=null,rateT=null;
 
   // ---------- storage ----------
   function persistS(){try{localStorage.setItem('mps_pr_set',JSON.stringify(S))}catch(e){}}
@@ -3597,6 +3894,8 @@ MODS.pr=(function(R,RB){
   });
 
   if(window.MPS){
+    window.MPS.getRates=function(){return JSON.parse(JSON.stringify(S))};
+    window.MPS.setRates=function(o){for(var k in o)if(k in S)S[k]=String(o[k]);persistS();fillSettings();render();clearTimeout(rateT);rateT=setTimeout(function(){putDb('settings',{s:S})},600)};
     window.MPS.addMaterials=function(list){
       list.forEach(function(d){
         var blank=J.mats.length===1&&!J.mats[0].d&&!num(J.mats[0].c);
@@ -4279,9 +4578,9 @@ MODS.inv=(function(R,RB){
     saveRecord();
     doc.type=type;doc.number=nextNumber();doc.date=today;doc.due=addDays(today,type==='invoice'?14:30);
     doc.custName=o.name||'';doc.custAddr=o.addr||'';doc.custId=o.custId||'';
-    doc.items=[{d:o.desc||'',t:'labour',q:1,p:o.price?String(o.price):''}];
-    doc.vat=false;doc.cis=false;doc.sfPct='';
-    doc.notes[type]=DEFAULT_NOTES[type];
+    doc.items=o.items&&o.items.length?o.items:[{d:o.desc||'',t:'labour',q:1,p:o.price?String(o.price):''}];
+    doc.vat=!!o.vat;doc.cis=false;doc.sfPct='';
+    doc.notes[type]=DEFAULT_NOTES[type]+(o.more?'\n'+o.more:'');
     fillFields();renderItems();refresh();setView('edit');
   };
   window.MPS.getInvoices=function(){return hist};
@@ -4846,18 +5145,17 @@ MODS.kit=(function(R,RB){
     $('#checks').innerHTML=h;
   }
   function renderSummary(target,list){
-    var counts={},base=0,wallW=0,wallN=0;
+    var counts={},wallW=0,wallN=0;
     plan.items.forEach(function(it){
       if(isOpen(it)){counts[OPEN[it.type].name]=(counts[OPEN[it.type].name]||0)+1;return}
       var T=TYPES[it.type],nm=T.name;
       if(isTallU(it)){var ap=appOf(it);nm=ap==='none'?'Tall larder unit':'Tall unit with '+APP[ap].desc}
       counts[nm]=(counts[nm]||0)+1;
-      if(['base','drawer3','corner','sink','dish','wash','endpanel','filler'].indexOf(it.type)>=0)base+=it.w;
       if(it.type==='wall'){wallW+=it.w;wallN++}
     });
     var rows='';
     if(!plan.items.length){target.innerHTML='<div><span>Nothing added yet</span><span></span></div>';return}
-    rows+='<div><span><strong>Base run (worktop length, approx.)</strong></span><strong>'+rnd(base)+' mm</strong></div>';
+    var wd=wtCalc();if(wd.pieces.length)rows+='<div><span><strong>Worktop ('+wd.pieces.length+(wd.pieces.length===1?' piece':' pieces')+')</strong></span><strong>'+rnd(wd.total)+' mm</strong></div>';
     if(wallN)rows+='<div><span><strong>Wall units</strong></span><strong>'+wallN+' ('+rnd(wallW)+' mm)</strong></div>';
     Object.keys(counts).forEach(function(k){rows+='<div><span>'+esc(k)+'</span><span>'+counts[k]+'</span></div>'});
     target.innerHTML=rows;
@@ -5617,7 +5915,7 @@ MODS.kit=(function(R,RB){
         '<div class="dmain"><strong>'+esc(d.name||'Untitled kitchen')+'</strong>'+(cur?' <span class="badge">Open now</span>':'')+
         '<div class="hint">'+rnd(p.W||0)+' x '+rnd(p.D||0)+' mm, '+((p.items||[]).length)+' items</div>'+
         '<div class="hint">Saved '+esc(dateTxt(d.savedAt||Date.now()))+'</div></div>'+
-        '<div class="dbtns"><button type="button" data-a="open">Open</button><button type="button" data-a="dup">Duplicate</button>'+
+        '<div class="dbtns"><button type="button" data-a="open">Open</button><button type="button" data-a="wt">Worktop cut list</button><button type="button" data-a="dup">Duplicate</button>'+
         '<button type="button" data-a="del">'+(pendingDsgDel===d.id?'Tap again to delete':'Delete')+'</button></div></div>';
     }).join('');
   }
@@ -5654,16 +5952,16 @@ MODS.kit=(function(R,RB){
     designs.forEach(function(d,n){if(d.id===id){rec=d;idx=n}});
     if(!rec)return;
     var a=b.dataset.a;
-    if(a==='open'){
-      if(plan.designId!==id)upsertDesign(true);
-      loadPlanFrom(rec);closeDesigns();
+    if(a==='open'||a==='wt'){
+      if(plan.designId!==id){upsertDesign(true);loadPlanFrom(rec)}else if(a==='open')loadPlanFrom(rec);
+      closeDesigns();if(a==='wt')openWt();
     }else if(a==='dup'){
       var c=JSON.parse(JSON.stringify(rec));c.id=newDesignId();c.name=(rec.name||'Untitled kitchen')+' (copy)';
       c.plan.name=c.name;c.plan.designId=c.id;c.savedAt=Date.now();
       designs.push(c);persistDesigns();putDesign(c);renderDesigns();dsgSay('Copied. Open the copy to try a different layout or colours.');
     }else if(a==='del'){
       if(pendingDsgDel!==id){pendingDsgDel=id;renderDesigns();return}
-      designs.splice(idx,1);pendingDsgDel=null;persistDesigns();
+      designs.splice(idx,1);if(window.MPS.proposal)window.MPS.proposal.forget(id);if(window.MPS.quote)window.MPS.quote.forget(id);pendingDsgDel=null;persistDesigns();
       if(store.db){try{dcol().doc(id).delete().catch(function(){})}catch(x){}}
       if(plan.designId===id){plan.designId=undefined;save()}
       renderDesigns();dsgSay('Deleted.');
@@ -5680,7 +5978,7 @@ MODS.kit=(function(R,RB){
   };
   function cname(cat,hex){return CNAME[cat][String(hex).toLowerCase()]||('Custom '+String(hex).toUpperCase())}
   function orderData(){
-    var groups={},parts={oven:0,micro:0,grill:0},runW=0,islandW=0,total=0,F=fin();
+    var groups={},parts={oven:0,micro:0,grill:0},total=0,F=fin();
     plan.items.forEach(function(it){
       if(isOpen(it))return;
       total++;
@@ -5688,8 +5986,6 @@ MODS.kit=(function(R,RB){
       var key=it.type+'|'+a+'|'+rnd(it.w)+'|'+rnd(it.d);
       if(!groups[key])groups[key]={type:it.type,app:a,w:rnd(it.w),d:rnd(it.d),qty:0};
       groups[key].qty++;
-      if(['base','drawer3','corner','sink','dish','wash','endpanel','filler'].indexOf(it.type)>=0)runW+=it.w;
-      if(it.type==='island')islandW+=it.w;
       if(a){var pp=APP_PARTS[a]||{};Object.keys(pp).forEach(function(k){parts[k]+=pp[k]})}
     });
     var sections=[];
@@ -5716,8 +6012,8 @@ MODS.kit=(function(R,RB){
       'Cupboards: '+cname('cup',F.cup)+', '+(F.gloss?'gloss':'matt'),
       'Worktop: '+cname('work',F.work)
     ];
-    if(runW)fin1.push('Worktop run along walls (approx.): '+rnd(runW)+' mm');
-    if(islandW)fin1.push('Island worktop: '+rnd(islandW)+' mm wide');
+    var wd=wtCalc();
+    if(wd.pieces.length){wtOrderLines(wd).forEach(function(x){fin1.push('Worktop: '+x)});fin1.push('Worktop '+wtJointLine(wd).toLowerCase())}
     return {sections:sections,finish:fin1,total:total};
   }
   function orderText(){
@@ -5764,6 +6060,417 @@ MODS.kit=(function(R,RB){
       if(navigator.clipboard){await navigator.clipboard.writeText(text);ordSay('Copied. Paste it into WhatsApp, a message or an email.');return}
     }catch(x){if(x&&x.name==='AbortError')return}
     ordSay('Sharing is not available here. Take a screenshot of the list instead.');
+  });
+
+  // ----- Worktop cut list -----
+  // Works out the worktop pieces from the units on the plan: runs along each wall, corner joints,
+  // straight joints where a run is longer than the board, and cut-outs for hobs, sinks and boxing.
+  var WT_ON=['base','drawer3','corner','sink','dish','wash','endpanel','filler'];
+  var WT_BLOCK=['fridge','oven','tall','tallpanel','boxing'];
+  var WT_BRIDGE=100, WT_MIN=150, WT_KERF=5, WT_MITRE=10;
+  function wtOpts(){var w=plan.wt||{};return {len:clamp(num(w.len)||3000,1000,6000),over:w.over==null?20:clamp(num(w.over),0,300)}}
+  function wtCalc(){
+    var O=wtOpts(),labels=makeLabels(),notes=[],runs=[];
+    var floor=plan.items.filter(function(i){return !isOpen(i)&&lvl(i)==='floor'});
+    var islands=floor.filter(function(i){return i.type==='island'});
+    var blocks=floor.filter(function(i){return WT_BLOCK.indexOf(i.type)>=0}).map(function(i){var b=bb(i);b.it=i;return b});
+    var cuts=plan.items.filter(function(i){return i.type==='hob'||i.type==='sink'});
+    function onIsland(it){return islands.some(function(s){var b=bb(s);return it.cx>b.l&&it.cx<b.r&&it.cy>b.t&&it.cy<b.b})}
+    function hits(l,r,t,b,slack){return blocks.filter(function(k){return Math.min(r,k.r)-Math.max(l,k.l)>slack&&Math.min(b,k.b)-Math.max(t,k.t)>slack})}
+    // a run lies along x (h) or y; f is the way its front faces (+1 or -1); lo/hi are its ends
+    function band(R){var fr=R.back+R.f*R.depth;return [Math.min(R.back,fr),Math.max(R.back,fr)]}
+    function rect(R,lo,hi){var k=band(R);return R.h?{l:lo,r:hi,t:k[0],b:k[1]}:{l:k[0],r:k[1],t:lo,b:hi}}
+    function part(it,rot,w,d,b){
+      var h=rot%180===0,f=(rot===0||rot===270)?1:-1,lim=h?plan.D:plan.W;
+      var k0=h?b.t:b.l,k1=h?b.b:b.r;
+      if(!it.leg){ // a unit left facing the wall is read the other way round
+        var gb=f>0?k0:lim-k1,gf=f>0?lim-k1:k0;
+        if(gf<100&&gb>=100)f=-f;
+      }
+      return {it:it,h:h,f:f,back:f>0?k0:k1,front:f>0?k1:k0,lo:h?b.l:b.t,hi:h?b.r:b.b};
+    }
+    var parts=[];
+    floor.forEach(function(it){
+      if(WT_ON.indexOf(it.type)<0||onIsland(it))return;
+      var rot=((it.rot%360)+360)%360,b=bb(it);
+      if(it.type==='corner'&&it.w>=750&&it.d>=750){
+        // an L-shaped corner unit carries a top along both walls
+        var p=part(it,rot,it.w,it.d,b),lim=p.h?plan.W:plan.D,lowSide=p.lo<=lim-p.hi;
+        var dep=600,sb=p.h?(lowSide?b.l:b.r):(lowSide?b.t:b.b),sf=lowSide?1:-1;
+        p.front=p.back+p.f*Math.min(dep,it.d);
+        parts.push(p);
+        parts.push({it:it,h:!p.h,f:sf,back:sb,front:sb+sf*dep,lo:p.h?b.t:b.l,hi:p.h?b.b:b.r});
+        return;
+      }
+      parts.push(part(it,rot,it.w,it.d,b));
+    });
+    parts.sort(function(a,b){return a.lo-b.lo});
+    parts.forEach(function(p){
+      var got=null;
+      runs.forEach(function(R){
+        if(got||R.h!==p.h||R.f!==p.f||Math.abs(R.back-p.back)>120)return;
+        var gap=p.lo-R.hi,k0=Math.min(p.back,p.front),k1=Math.max(p.back,p.front);
+        if(gap>1&&(R.h?hits(R.hi,p.lo,k0,k1,0.5):hits(k0,k1,R.hi,p.lo,0.5)).length)return;
+        if(gap>WT_BRIDGE){
+          var hob=cuts.some(function(c){var u=R.h?c.cx:c.cy,v=R.h?c.cy:c.cx;return c.type==='hob'&&gap<1300&&u>R.hi&&u<p.lo&&v>k0&&v<k1});
+          if(!hob){
+            if(gap<=1000)notes.push('There is a '+rnd(gap)+' mm gap between '+labels[R.last.id]+' and '+labels[p.it.id]+', so the worktop stops each side of it. If it should carry on across, put a unit or appliance in the gap.');
+            return;
+          }
+          R.gaps.push([R.hi,p.lo]);
+        }else if(gap>5)R.gaps.push([R.hi,p.lo]);
+        got=R;
+      });
+      if(!got){got={h:p.h,f:p.f,back:p.back,front:p.front,lo:p.lo,hi:p.hi,mem:[],gaps:[]};runs.push(got)}
+      got.mem.push(p);
+      if(p.hi>=got.hi){got.hi=p.hi;got.last=p.it}
+      if(!got.last)got.last=p.it;
+      if(p.f>0){got.back=Math.min(got.back,p.back);got.front=Math.max(got.front,p.front)}
+      else{got.back=Math.max(got.back,p.back);got.front=Math.min(got.front,p.front)}
+    });
+    runs=runs.filter(function(R){return R.mem.some(function(p){return p.it.type!=='endpanel'&&p.it.type!=='filler'})});
+    runs.forEach(function(R){
+      var lim=R.h?plan.D:plan.W,w=R.f>0?0:lim,off=Math.abs(R.back-w);
+      if(off>0.5&&off<=150){ // carry the top back to the wall, unless boxing fills the space behind
+        var s=R.h?hits(R.lo,R.hi,Math.min(w,R.back),Math.max(w,R.back),0.5):hits(Math.min(w,R.back),Math.max(w,R.back),R.lo,R.hi,0.5);
+        var cov=0;s.forEach(function(k){cov+=Math.min(R.hi,R.h?k.r:k.b)-Math.max(R.lo,R.h?k.l:k.t)});
+        if(cov<(R.hi-R.lo)*0.9)R.back=w;
+      }
+      R.ud=Math.abs(R.front-R.back);R.depth=R.ud+O.over;
+      R.ends={lo:{k:'open'},hi:{k:'open'}};
+    });
+    // corners between runs
+    var corners=[],tees=[];
+    runs.forEach(function(H){if(!H.h)return;runs.forEach(function(V){
+      if(V.h)return;
+      var hn=V.f>0?'lo':'hi',vn=H.f>0?'lo':'hi',hf=V.f>0?'hi':'lo',vf=H.f>0?'hi':'lo';
+      var dH=(H[hn]-V.back)*V.f,dV=(V[vn]-H.back)*H.f;
+      if(dH>=-60&&dH<=V.depth+WT_BRIDGE&&dV>=-60&&dV<=H.depth+WT_BRIDGE&&(H[hf]-V.back)*V.f>V.depth&&(V[vf]-H.back)*H.f>H.depth){
+        var bh=band(H),bv=band(V);
+        if(hits(bv[0],bv[1],bh[0],bh[1],20).some(function(k){return k.it.type!=='boxing'}))return;
+        if(H.ends[hn].k!=='open'||V.ends[vn].k!=='open')return;
+        H.ends[hn]={k:'corner'};V.ends[vn]={k:'corner'};
+        corners.push({H:H,V:V,hn:hn,vn:vn});
+        if(dH>V.ud-60&&dV>H.ud-60)notes.push('The corner next to '+labels[H.mem[hn==='lo'?0:H.mem.length-1].it.id]+' has no unit under it. The worktop needs battens on the wall there.');
+        return;
+      }
+      [[H,V],[V,H]].forEach(function(q){ // one run ending against the front of another (a peninsula)
+        var A=q[0],B=q[1],n=A.f>0?'lo':'hi',d=(B[n]-A.back)*A.f,k=band(B);
+        if(B.ends[n].k==='open'&&d>=A.ud-60&&d<=A.depth+WT_BRIDGE&&Math.min(k[1],A.hi)-Math.max(k[0],A.lo)>(k[1]-k[0])*0.9){
+          B.ends[n]={k:'corner'};tees.push({A:A,B:B,n:n});
+        }
+      });
+    })});
+    // free ends run on to a wall or tall unit when it is close
+    runs.forEach(function(R){
+      var k=band(R),lim=R.h?plan.W:plan.D;
+      ['lo','hi'].forEach(function(n){
+        if(R.ends[n].k!=='open')return;
+        var sg=n==='lo'?-1:1,e=n==='lo'?0:lim,who='';
+        blocks.forEach(function(b){
+          var c0=R.h?b.t:b.l,c1=R.h?b.b:b.r,x=n==='lo'?(R.h?b.r:b.b):(R.h?b.l:b.t);
+          if(Math.min(c1,k[1])-Math.max(c0,k[0])<(k[1]-k[0])*0.5)return;
+          if((x-R[n])*sg>=-5&&(x-e)*sg<0){e=x;who=labels[b.it.id]}
+        });
+        var g=(e-R[n])*sg;
+        if(g<=WT_BRIDGE){R[n]=e;R.ends[n]={k:who?'block':'wall',who:who,gap:g}}
+      });
+    });
+    islands.forEach(function(it){
+      var b=bb(it),h=it.rot%180===0,rot=((it.rot%360)+360)%360,f=(rot===0||rot===270)?1:-1,o=O.over;
+      runs.push({h:h,f:f,back:(h?(f>0?b.t:b.b):(f>0?b.l:b.r))-f*o,depth:it.d+2*o,ud:it.d,lo:(h?b.l:b.t)-o,hi:(h?b.r:b.b)+o,mem:[{it:it,lo:h?b.l:b.t,hi:h?b.r:b.b}],gaps:[],ends:{lo:{k:'open'},hi:{k:'open'}},island:it});
+    });
+    function cutsOn(R,lo,hi){
+      var q=rect(R,lo,hi);
+      return cuts.filter(function(c){return c.cx>=q.l&&c.cx<=q.r&&c.cy>=q.t&&c.cy<=q.b}).map(function(c){
+        var cb=bb(c);return {it:c,lo:R.h?cb.l:cb.t,hi:R.h?cb.r:cb.b,mid:R.h?c.cx:c.cy,fd:Math.abs((R.back+R.f*R.depth)-(R.h?c.cy:c.cx))};
+      });
+    }
+    // best places for straight joints in a run longer than the board
+    function split(R,lo,hi,jo,trim){
+      var L=hi-lo,cs=cutsOn(R,lo,hi),pos=[lo,hi],i,j,edges=[];
+      if(L+trim.lo+trim.hi<=O.len+0.5)return {cost:0,at:[lo,hi]};
+      R.mem.forEach(function(m){edges.push(m.lo,m.hi)});
+      for(i=lo+50;i<hi-1;i+=50)pos.push(i);
+      edges.concat([lo+O.len-trim.lo,hi-O.len+trim.hi]).forEach(function(e){if(e>lo+1&&e<hi-1)pos.push(e)});
+      pos.sort(function(a,b){return a-b});
+      function jc(p){
+        var c=3000;
+        cs.concat(jo).forEach(function(z){
+          var d=p<z.lo?z.lo-p:p>z.hi?p-z.hi:-1;
+          if(d<0)c+=1e6;else if(d<WT_MIN)c+=1e5;else if(d<300)c+=800;
+        });
+        R.mem.forEach(function(m){if((m.it.type==='dish'||m.it.type==='wash')&&p>m.lo+20&&p<m.hi-20)c+=1500});
+        R.gaps.forEach(function(g){if(p>g[0]&&p<g[1])c+=1500});
+        if(!edges.some(function(e){return Math.abs(e-p)<2}))c+=150;
+        return c;
+      }
+      var best=[0],prev=[-1],cost=pos.map(jc);
+      for(j=1;j<pos.length;j++){
+        best[j]=Infinity;prev[j]=-1;
+        for(i=j-1;i>=0;i--){
+          var s=pos[j]-pos[i],full=s+(i===0?trim.lo:0)+(j===pos.length-1?trim.hi:0);
+          if(s>O.len+0.5)break;
+          if(full>O.len+0.5||s<1)continue;
+          var c=best[i]+(j<pos.length-1?cost[j]:0)+(s<400?1000:0)-s*s*1e-6;
+          if(c<best[j]){best[j]=c;prev[j]=i}
+        }
+      }
+      var at=[],k=pos.length-1;while(k>=0){at.unshift(pos[k]);k=prev[k]}
+      return {cost:best[pos.length-1],at:at};
+    }
+    // try each corner both ways round and keep the layout with the fewest joints and least waste
+    function layout(mask){
+      var pieces=[],joints=[],warn=[],cost=0;
+      var ex=runs.map(function(R){return {lo:R.lo,hi:R.hi,ends:{lo:R.ends.lo,hi:R.ends.hi},jo:[],trim:{lo:0,hi:0}}});
+      function X(R){return ex[runs.indexOf(R)]}
+      function butt(A,B,n){ // B butts into the front of A
+        var k=band(B),x=X(B);
+        x[n]=A.back+A.f*A.depth;x.trim[n]=WT_MITRE;x.ends[n]={k:'joint',A:A};
+        X(A).jo.push({lo:k[0],hi:k[1],B:B,n:n});
+      }
+      corners.forEach(function(c,i){
+        var hT=!(mask>>i&1),A=hT?c.H:c.V,B=hT?c.V:c.H,an=hT?c.hn:c.vn,bn=hT?c.vn:c.hn;
+        var x=X(A);x[an]=B.back;
+        var lim=B.h?plan.D:plan.W,w=B.f>0?0:lim;
+        x.ends[an]=Math.abs(B.back-w)<1?{k:'wall',gap:0}:{k:'open'};
+        butt(A,B,bn);
+      });
+      tees.forEach(function(t){butt(t.A,t.B,t.n)});
+      runs.forEach(function(R,ri){
+        var x=ex[ri],s=split(R,x.lo,x.hi,x.jo,x.trim);cost+=s.cost;
+        cutsOn(R,x.lo,x.hi).forEach(function(c){
+          function near(d){if(d<WT_MIN){cost+=1e4;warn.push(labels[c.it.id]+' is only '+Math.max(0,rnd(d))+' mm from a corner joint. Keep at least '+WT_MIN+' mm between a cut-out and a joint.')}}
+          if(x.ends.lo.k==='joint')near(c.lo-x.lo);
+          if(x.ends.hi.k==='joint')near(x.hi-c.hi);
+          x.jo.forEach(function(z){near(Math.max(c.lo-z.hi,z.lo-c.hi))});
+          s.at.slice(1,-1).forEach(function(p){var d=Math.max(c.lo-p,p-c.hi);if(d<WT_MIN)warn.push('A straight joint falls '+(d<0?'inside ':'too close to ')+labels[c.it.id]+'. Use a longer board or move it.')});
+        });
+        var row=[];
+        for(var i=0;i<s.at.length-1;i++){
+          row.push({R:R,lo:s.at[i],hi:s.at[i+1],len:s.at[i+1]-s.at[i],depth:R.depth,island:!!R.island,
+            e:{lo:i?{k:'str'}:x.ends.lo,hi:i<s.at.length-2?{k:'str'}:x.ends.hi},
+            order:s.at[i+1]-s.at[i]+(i?0:x.trim.lo)+(i<s.at.length-2?0:x.trim.hi)});
+        }
+        if(R.h?R.f<0:R.f>0)row.reverse(); // left to right as you face the run
+        row.forEach(function(p,i){p.runN=i;pieces.push(p)});
+        x.row=row;
+      });
+      // boards to buy: longest pieces first, each into the first board with room
+      var packs=[],keys=[['std',pieces.filter(function(p){return p.depth<=670})]];
+      var wide=pieces.filter(function(p){return p.depth>670}),wd={};
+      wide.forEach(function(p){var k=Math.ceil(p.depth/10)*10;(wd[k]=wd[k]||[]).push(p)});
+      Object.keys(wd).forEach(function(k){keys.push([k,wd[k]])});
+      keys.forEach(function(q){
+        if(!q[1].length)return;
+        var bs=[];
+        q[1].slice().sort(function(a,b){return b.order-a.order}).forEach(function(p){
+          var b=bs.filter(function(b){return b.left+0.5>=p.order+(b.p.length?WT_KERF:0)})[0];
+          if(!b){b={left:O.len,p:[]};bs.push(b)}
+          b.left-=p.order+(b.p.length?WT_KERF:0);b.p.push(p);
+        });
+        packs.push({depth:Math.max.apply(null,q[1].map(function(p){return p.depth})),boards:bs,wide:q[0]!=='std'});
+        cost+=bs.length*2000;
+      });
+      return {pieces:pieces,packs:packs,warn:warn,cost:cost,ex:ex,X:X};
+    }
+    var best=null,nC=Math.min(corners.length,6);
+    for(var m=0;m<(1<<nC);m++){var t=layout(m);if(!best||t.cost<best.cost-0.01)best=t}
+    var ps=best.pieces;
+    ps.forEach(function(p,i){p.name='W'+(i+1)});
+    var joints=[],open=0,tr=[];
+    function leftIsLo(R){return R.h?R.f>0:R.f<0}
+    ps.forEach(function(p){
+      var R=p.R,lf=leftIsLo(R);
+      function fromLeft(u){return lf?u-p.lo:p.hi-u}
+      p.cuts=cutsOn(R,p.lo,p.hi).map(function(c){return {it:c.it,name:labels[c.it.id],x:fromLeft(c.mid),w:c.hi-c.lo,fd:c.fd,d:R.h?bb(c.it).h:bb(c.it).w}}).sort(function(a,b){return a.x-b.x});
+      p.cuts.forEach(function(c){if(c.it.type==='hob'&&c.fd-c.d/2<40)best.warn.push(c.name+' is less than 40 mm from the front edge of the worktop. Move it back.')});
+      p.notch=[];
+      var q=rect(R,p.lo,p.hi);
+      hits(q.l,q.r,q.t,q.b,5).forEach(function(k){
+        if(k.it.type!=='boxing')return;
+        var u0=Math.max(p.lo,R.h?k.l:k.t),u1=Math.min(p.hi,R.h?k.r:k.b),v0=R.h?k.t:k.l,v1=R.h?k.b:k.r;
+        var bk=band(R);v0=Math.max(v0,bk[0]);v1=Math.min(v1,bk[1]);
+        var y0=R.f>0?v0-R.back:R.back-v1,x0=lf?u0-p.lo:p.hi-u1;
+        p.notch.push({name:labels[k.it.id],x:x0,w:u1-u0,y:y0,d:v1-v0});
+      });
+      function end(n){
+        var e=p.e[n],nx=ps.filter(function(o){return o.R===R&&(n==='lo'?Math.abs(o.hi-p.lo)<1:Math.abs(o.lo-p.hi)<1)})[0];
+        if(e.k==='str')return {k:'joint',t:'joint to '+nx.name,o:nx};
+        if(e.k==='joint'){
+          var c=(band(R)[0]+band(R)[1])/2,o=ps.filter(function(o){return o.R===e.A&&c>=o.lo&&c<=o.hi})[0]||ps.filter(function(o){return o.R===e.A})[0];
+          return {k:'corner',t:'corner joint to '+o.name,o:o};
+        }
+        if(e.k==='wall')return {k:'wall',t:'wall'};
+        if(e.k==='block')return {k:'block',t:'against '+e.who};
+        open++;return {k:'open',t:'exposed end'};
+      }
+      p.left=end(lf?'lo':'hi');p.right=end(lf?'hi':'lo');
+      p.bolts=p.depth>=850?4:3;
+    });
+    ps.forEach(function(p){
+      if(p.left.k==='corner')joints.push({k:'corner',a:p,b:p.left.o,side:'left'});
+      if(p.right.k==='corner')joints.push({k:'corner',a:p,b:p.right.o,side:'right'});
+      if(p.right.k==='joint')joints.push({k:'str',a:p,b:p.right.o});
+    });
+    joints.forEach(function(j){
+      j.t=j.k==='corner'?'Corner joint: the '+j.side+' end of '+j.a.name+' meets the front edge of '+j.b.name:'Straight joint: '+j.a.name+' to '+j.b.name;
+    });
+    runs.forEach(function(A,i){runs.forEach(function(B,j){
+      if(j<=i||A.h!==B.h||A.f===B.f||A.island||B.island||Math.abs(A.back-B.back)>50||(A.back-B.back)*A.f<-50)return;
+      var ov=Math.min(A.hi,B.hi)-Math.max(A.lo,B.lo);
+      if(ov>300)notes.push('Two runs stand back to back. They are listed as two pieces, but one wide piece about '+rnd(A.depth+B.depth)+' mm deep would avoid the seam.');
+    })});
+    cuts.forEach(function(c){if(!ps.some(function(p){return p.cuts.some(function(x){return x.it===c})}))notes.push(labels[c.id]+' is not over a worktop, so it has no cut-out here.')});
+    best.packs.forEach(function(k){k.boards.forEach(function(b){if(b.left<20)notes.push(b.p.map(function(p){return p.name}).join(' and ')+(b.p.length>1?' use':' uses')+' the full length of a board, with nothing spare for trimming to the wall. A longer board would be safer.')})});
+    var tot=0;ps.forEach(function(p){tot+=p.len});
+    return {O:O,pieces:ps,joints:joints,packs:best.packs,warn:best.warn.filter(function(x,i,a){return a.indexOf(x)===i}),notes:notes,open:open,total:tot,rect:rect};
+  }
+  function wtSize(c){var a=num(c.it.coW),b=num(c.it.coD);return a&&b?rnd(a)+' x '+rnd(b)+' mm':''}
+  function wtCutTxt(p,c){
+    var s=wtSize(c);
+    return c.name+': centre '+rnd(c.x)+' mm from the left end'+(c.it.type==='hob'?' and '+rnd(c.fd)+' mm from the front edge':'')+', '+(s?'opening '+s:'opening size from the '+(c.it.type==='hob'?'hob':'sink')+' template');
+  }
+  function wtNotchTxt(n){return 'Cut round '+n.name+': '+rnd(n.w)+' mm along x '+rnd(n.d)+' mm deep, starting '+rnd(n.x)+' mm from the left end'+(n.y>5?' and '+rnd(n.y)+' mm from the back':'')}
+  function wtOrderLines(d){
+    return d.packs.map(function(k){return k.boards.length+' x board '+rnd(d.O.len)+' mm long, at least '+rnd(k.depth)+' mm deep'});
+  }
+  var WT_SHALLOW='Many laminate boards are only 600 mm deep. If yours are, set the overhang to 0.';
+  function wtShallow(d){return d.packs.some(function(k){return !k.wide&&k.depth>600&&k.depth-d.O.over<=600})}
+  function wtJointLine(d){
+    var c=d.joints.filter(function(j){return j.k==='corner'}).length,s=d.joints.length-c,b=0;
+    d.joints.forEach(function(j){b+=Math.min(j.a.bolts,j.b.bolts)});
+    return d.joints.length?'Joints: '+c+' corner, '+s+' straight ('+b+' worktop bolts)':'Joints: none';
+  }
+  var WT_FOOT=['Sizes are finished sizes in mm. Left and right are as you stand facing the front of the worktop.',
+    'For a mason\'s mitre, cut the piece that butts in '+WT_MITRE+' mm longer at the joint. The boards to buy already allow for this and for saw cuts.',
+    'Measure the walls again once the units are in and level. Walls are rarely square, so allow extra where you need to scribe.'];
+  // the pieces drawn on the room plan
+  function wtPlanSvg(d){
+    var W=plan.W,D=plan.D,M=WT+60,fs=Math.max(W,D)/22,s='';
+    s+='<path fill="#58595B" fill-rule="evenodd" d="M'+(-WT)+' '+(-WT)+'H'+(W+WT)+'V'+(D+WT)+'H'+(-WT)+'Z M0 0V'+D+'H'+W+'V0Z"/>';
+    plan.items.forEach(function(it){
+      if(isOpen(it)){s+=openingSvg(it,{});return}
+      if(lvl(it)!=='floor')return;
+      var b=bb(it),k=WT_BLOCK.indexOf(it.type)>=0;
+      s+='<rect x="'+b.l+'" y="'+b.t+'" width="'+b.w+'" height="'+b.h+'" fill="'+(k?'#D5D3CC':'none')+'" stroke="#A9A79F" stroke-width="8"/>';
+    });
+    d.pieces.forEach(function(p){
+      var q=d.rect(p.R,p.lo,p.hi);
+      s+='<rect x="'+q.l+'" y="'+q.t+'" width="'+(q.r-q.l)+'" height="'+(q.b-q.t)+'" fill="#E7C766" fill-opacity="0.55" stroke="#8F6C13" stroke-width="16"/>';
+    });
+    d.pieces.forEach(function(p){
+      var q=d.rect(p.R,p.lo,p.hi);
+      p.notch.forEach(function(){});
+      p.cuts.forEach(function(c){var b=bb(c.it),i=c.it.type==='sink'?40:20;s+='<rect x="'+(b.l+i)+'" y="'+(b.t+i)+'" width="'+(b.w-2*i)+'" height="'+(b.h-2*i)+'" rx="30" fill="#fff" fill-opacity="0.8" stroke="#58595B" stroke-width="12" stroke-dasharray="45 30"/>'});
+      ['lo','hi'].forEach(function(n){
+        if(p.e[n].k!=='str'&&p.e[n].k!=='joint')return;
+        var u=p[n];
+        s+=p.R.h?'<path d="M'+u+' '+q.t+'V'+q.b+'" stroke="#B3261E" stroke-width="36"/>':'<path d="M'+q.l+' '+u+'H'+q.r+'" stroke="#B3261E" stroke-width="36"/>';
+      });
+    });
+    d.pieces.forEach(function(p){
+      // keep the name clear of the cut-outs
+      var q=d.rect(p.R,p.lo,p.hi),free=[],at=p.lo,cs=p.cuts.map(function(c){var b=bb(c.it);return p.R.h?[b.l,b.r]:[b.t,b.b]}).sort(function(a,b){return a[0]-b[0]});
+      cs.concat([[p.hi,p.hi]]).forEach(function(c){free.push([at,c[0]]);at=Math.max(at,c[1])});
+      free.sort(function(a,b){return (b[1]-b[0])-(a[1]-a[0])});
+      var u=(free[0][0]+free[0][1])/2,x=p.R.h?u:(q.l+q.r)/2,y=p.R.h?(q.t+q.b)/2:u;
+      s+='<circle cx="'+x+'" cy="'+y+'" r="'+fs*0.95+'" fill="#2A2A2C"/><text x="'+x+'" y="'+(y+fs*0.33)+'" text-anchor="middle" font-size="'+fs*0.9+'" font-weight="700" fill="#fff">'+p.name+'</text>';
+    });
+    return '<svg xmlns="http://www.w3.org/2000/svg" class="wtplan" viewBox="'+(-M)+' '+(-M)+' '+(W+2*M)+' '+(D+2*M)+'" role="img" aria-label="Plan of the worktop pieces">'+s+'</svg>';
+  }
+  // one piece drawn flat, seen from the front: wall edge at the top, front edge at the bottom
+  function wtPieceSvg(p,vw){
+    var fs=vw/27,pad=fs*2.4,L=p.len,H=p.depth,s='',top=p.cuts.length?fs*2.3:fs*0.6;
+    s+='<rect x="0" y="0" width="'+L+'" height="'+H+'" fill="#F3E3B0" stroke="#8F6C13" stroke-width="'+fs*0.12+'"/>';
+    p.notch.forEach(function(n){s+='<rect x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.d+'" fill="#B9B6AD" stroke="#58595B" stroke-width="'+fs*0.1+'"/>'});
+    p.cuts.forEach(function(c){
+      var w=num(c.it.coW)||c.w-(c.it.type==='sink'?80:40),d=Math.min(num(c.it.coD)||c.d-(c.it.type==='sink'?120:40),H),cy=H-c.fd;
+      s+='<rect x="'+(c.x-w/2)+'" y="'+(cy-d/2)+'" width="'+w+'" height="'+d+'" rx="25" fill="#fff" stroke="#58595B" stroke-width="'+fs*0.1+'" stroke-dasharray="'+fs*0.4+' '+fs*0.3+'"/>';
+      s+='<text x="'+c.x+'" y="'+(cy+fs*0.35)+'" text-anchor="middle" font-size="'+fs+'" fill="#333">'+esc(c.name)+'</text>';
+      s+='<path d="M'+c.x+' '+(-fs*0.5)+'V'+Math.max(0,cy-d/2)+'" stroke="#333" stroke-width="'+fs*0.07+'"/>';
+      s+='<text x="'+c.x+'" y="'+(-fs*0.8)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#333">'+rnd(c.x)+'</text>';
+    });
+    function jl(x){s+='<path d="M'+x+' 0V'+H+'" stroke="#B3261E" stroke-width="'+fs*0.35+'"/>'}
+    if(p.left.k==='joint'||p.left.k==='corner')jl(0);
+    if(p.right.k==='joint'||p.right.k==='corner')jl(L);
+    var y=H+fs*0.9;
+    s+='<path d="M0 '+y+'H'+L+'M0 '+(y-fs*0.4)+'v'+fs*0.8+'M'+L+' '+(y-fs*0.4)+'v'+fs*0.8+'" stroke="#333" stroke-width="'+fs*0.08+'" fill="none"/>';
+    s+='<text x="'+L/2+'" y="'+(y+fs*1.35)+'" text-anchor="middle" font-size="'+fs*1.15+'" font-weight="700" fill="#222">'+rnd(L)+'</text>';
+    s+='<text transform="translate('+(L+fs*1.4)+' '+H/2+') rotate(-90)" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#222">'+rnd(H)+'</text>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" class="wtpc" viewBox="'+(-fs*0.6)+' '+(-top)+' '+(vw+pad)+' '+(H+top+fs*2.8)+'" role="img" aria-label="'+p.name+' drawn flat">'+s+'</svg>';
+  }
+  function renderWt(){
+    var d=wtCalc(),h='',esc1=function(x){return '<p>'+esc(x)+'</p>'};
+    h+='<div class="oh"><img src="'+R.querySelector('.bar img').src+'" alt="Mahmood Property Services"><div><h2>Worktop cut list</h2><p>'+esc(plan.name||'Kitchen plan')+'</p><p>Room '+rnd(plan.W)+' x '+rnd(plan.D)+' mm</p></div></div>';
+    h+='<div class="grid2 wtset"><label class="f"><span>Board length you buy (mm)</span><input id="wtLen" inputmode="numeric" autocomplete="off" value="'+rnd(d.O.len)+'"></label><label class="f"><span>Overhang past the units (mm)</span><input id="wtOver" inputmode="numeric" autocomplete="off" value="'+rnd(d.O.over)+'"></label></div>';
+    if(!d.pieces.length){$('#wtBody').innerHTML=h+'<p>No worktops yet. Add base units, a sink unit or an island and the pieces will be worked out here.</p>'+d.notes.map(esc1).join('');return}
+    h+=d.warn.map(function(x){return '<p class="warn">'+esc(x)+'</p>'}).join('');
+    h+='<h3>To order</h3><div class="of">'+wtOrderLines(d).map(function(x){return '<div><strong>'+esc(x)+'</strong></div>'}).join('')+
+      '<div>'+esc(wtJointLine(d))+'</div>'+(d.open?'<div>Exposed ends to finish: '+d.open+'</div>':'')+'<div>Colour: '+esc(cname('work',fin().work))+'</div></div>';
+    if(wtShallow(d))h+='<p class="on">'+esc(WT_SHALLOW)+'</p>';
+    h+=wtPlanSvg(d)+'<p class="on">Red lines are joints. Dashed boxes are cut-outs.</p>';
+    var vw=Math.max.apply(null,d.pieces.map(function(p){return p.len}));vw=Math.max(vw,1800);
+    h+='<h3>Pieces to cut</h3>';
+    d.pieces.forEach(function(p){
+      h+='<div class="wtp"><div class="wth"><strong>'+p.name+(p.island?' (island)':'')+'</strong><strong>'+rnd(p.len)+' x '+rnd(p.depth)+' mm</strong></div>'+wtPieceSvg(p,vw)+
+        '<div>Left: '+esc(p.left.t)+'. Right: '+esc(p.right.t)+'.</div>';
+      p.cuts.forEach(function(c){
+        h+='<div class="wtc"><div>'+esc(wtCutTxt(p,c))+'</div><div class="wtin"><label>Opening width<input inputmode="numeric" autocomplete="off" data-co="coW" data-it="'+esc(c.it.id)+'" id="wtW_'+esc(c.it.id)+'" value="'+(num(c.it.coW)||'')+'"></label><label>Opening depth<input inputmode="numeric" autocomplete="off" data-co="coD" data-it="'+esc(c.it.id)+'" id="wtD_'+esc(c.it.id)+'" value="'+(num(c.it.coD)||'')+'"></label></div></div>';
+      });
+      p.notch.forEach(function(n){h+='<div class="wtc">'+esc(wtNotchTxt(n))+'</div>'});
+      h+='</div>';
+    });
+    if(d.joints.length)h+='<h3>Joints</h3>'+d.joints.map(function(j){return '<p class="wtl">'+esc(j.t)+'</p>'}).join('');
+    h+='<h3>How to cut the boards</h3>';
+    d.packs.forEach(function(k){k.boards.forEach(function(b,i){
+      h+='<p class="wtl">'+(k.wide?'Wide board ':'Board ')+(i+1)+': '+b.p.map(function(p){return p.name+' ('+rnd(p.order)+')'}).join(' + ')+', '+rnd(Math.max(0,b.left))+' mm left over</p>';
+    })});
+    if(d.notes.length)h+='<h3>Check</h3>'+d.notes.map(function(x){return '<p class="wtl">'+esc(x)+'</p>'}).join('');
+    h+='<div style="margin-top:14px">'+WT_FOOT.map(function(x){return '<p class="on">'+esc(x)+'</p>'}).join('')+'</div>';
+    $('#wtBody').innerHTML=h;
+  }
+  function wtText(){
+    var d=wtCalc(),L=['Mahmood Property Services - Worktop cut list','Project: '+(plan.name||'Kitchen plan'),''];
+    if(!d.pieces.length)return L.concat('No worktops on the plan yet.').join('\n');
+    L=L.concat('To order',wtOrderLines(d),wtJointLine(d));
+    if(d.open)L.push('Exposed ends to finish: '+d.open);
+    L.push('Colour: '+cname('work',fin().work),'','Pieces to cut');
+    d.pieces.forEach(function(p){
+      L.push(p.name+(p.island?' (island)':'')+': '+rnd(p.len)+' x '+rnd(p.depth)+' mm. Left: '+p.left.t+'. Right: '+p.right.t+'.');
+      p.cuts.forEach(function(c){L.push('  - '+wtCutTxt(p,c))});
+      p.notch.forEach(function(n){L.push('  - '+wtNotchTxt(n))});
+    });
+    if(d.joints.length)L=L.concat('','Joints',d.joints.map(function(j){return j.t}));
+    if(d.warn.length||d.notes.length)L=L.concat('','Check',d.warn,d.notes);
+    return L.concat('',WT_FOOT).join('\n');
+  }
+  function wtSay(t){$('#wtMsg').textContent=t}
+  function openWt(){renderWt();wtSay('');$('#wt').hidden=false;$('#wtBar').hidden=false;$('#wt').scrollTop=0}
+  $('#wtBtn').addEventListener('click',openWt);
+  $('#wtClose').addEventListener('click',function(e){e.stopPropagation();$('#wt').hidden=true;$('#wtBar').hidden=true;renderAll()});
+  $('#wtHide').addEventListener('click',function(e){e.stopPropagation();$('#wtBar').hidden=true});
+  $('#wt').addEventListener('click',function(){if($('#wtBar').hidden&&!$('#wt').hidden)$('#wtBar').hidden=false});
+  $('#wt').addEventListener('change',function(e){
+    var t=e.target,v=num(t.value);
+    if(t.id==='wtLen'||t.id==='wtOver'){
+      checkpoint();plan.wt=wtOpts();
+      if(t.id==='wtLen')plan.wt.len=clamp(v||3000,1000,6000);else plan.wt.over=clamp(v,0,300);
+    }else if(t.dataset.co){
+      var it=byId(t.dataset.it);if(!it)return;
+      checkpoint();if(v>0)it[t.dataset.co]=clamp(rnd(v),50,3000);else delete it[t.dataset.co];
+    }else return;
+    save();
+    var y=$('#wt').scrollTop;renderWt();$('#wt').scrollTop=y;
+  });
+  $('#wtShare').addEventListener('click',async function(e){
+    e.stopPropagation();
+    var text=wtText();
+    try{
+      if(navigator.share){await navigator.share({title:'Worktop cut list - '+(plan.name||'Kitchen plan'),text:text});return}
+      if(navigator.clipboard){await navigator.clipboard.writeText(text);wtSay('Copied. Paste it into WhatsApp, a message or an email.');return}
+    }catch(x){if(x&&x.name==='AbortError')return}
+    wtSay('Sharing is not available here. Take a screenshot of the list instead.');
   });
 
 // ======================= Photoreal WebGL2 renderer for the kitchen planner =======================
@@ -6713,7 +7420,7 @@ try{GL.q=(function(v){return v==='high'||v==='basic'?v:'std'})(localStorage.getI
   }
   $('#svBtn').addEventListener('click',function(){var M=window.MPS.measure;if(M)M.open(plan.surveyId&&M.has(plan.surveyId)?plan.surveyId:'')});
 
-  window.MPS.kitPlan={fromSurvey:fromSurvey};
+  window.MPS.kitPlan={fromSurvey:fromSurvey,worktops:wtCalc,worktopText:wtText};
 // ======================= Photo render: path-traced engine (three.js + three-gpu-pathtracer, shipped in lib/) =======================
 // Light bounces around the room like real light, so it gives soft daylight, true reflections and natural shadows.
 // It is built from the same room model as the live 3D view, and falls back to the live view if anything fails.
@@ -6945,11 +7652,151 @@ function ptFrame(){
 }
 $('#v3Photo').addEventListener('click',ptToggle);
 
+  // ----- customer proposal: pictures, plan and lists handed to the proposal sheet -----
+  // The sheet and the PDF live in one shared place (window.MPS.proposal); this part knows this planner.
+  var PR={busy:false,passes:160,w:1500,h:1000};
+  // how much of the fitted furniture faces a camera standing in direction y
+  function prScore(y){
+    var t=0;plan.items.forEach(function(it){
+      if(isOpen(it)||it.type==='boxing'||!TYPES[it.type].orient)return;
+      var a=it.rot*Math.PI/180;t+=it.w*Math.max(0,-Math.sin(a)*Math.sin(y)+Math.cos(a)*Math.cos(y));
+    });return t;
+  }
+  function prBest(list){var b=list[0],s=prScore(b);list.forEach(function(y){var v=prScore(y);if(v>s+1){s=v;b=y}});return b}
+  // the part of the picture that holds the room: [left, top, right, bottom], or null when the camera is inside it
+  function prBox(){
+    if(V.mode==='inside')return null;
+    var C=v3Cam(),W=plan.W,D=plan.D,H=plan.H||2400,r=[1e9,1e9,-1e9,-1e9],ok=true;
+    [[-WT,-WT,C.pos[2]>0||C.pos[0]>0],[W+WT,-WT,C.pos[2]>0||C.pos[0]<W],[-WT,D+WT,C.pos[2]<D||C.pos[0]>0],[W+WT,D+WT,C.pos[2]<D||C.pos[0]<W]].forEach(function(c){
+      [0,c[2]?H:110].forEach(function(y){var p=proj(C,[c[0],y,c[1]]);if(!p){ok=false;return}r[0]=Math.min(r[0],p[0]);r[1]=Math.min(r[1],p[1]);r[2]=Math.max(r[2],p[0]);r[3]=Math.max(r[3],p[1])});
+    });
+    return ok?r:null;
+  }
+  function prAim(view,oldAsp){
+    if(view==='now'){
+      if(V.mode==='inside')V.ifov=Math.min(V.ifov,1.2);
+      else V.dist*=Math.min(1,oldAsp)/Math.min(1,CW/CH);
+      return;
+    }
+    var P=Math.PI;
+    if(view==='inside'){
+      var y=prBest([0,P/2,-P/2,P]),dx=Math.sin(y),dz=Math.cos(y);
+      var len=Math.abs(dx)*plan.W+Math.abs(dz)*plan.D;
+      V.mode='inside';V.iyaw=-y;V.ip=-clamp(Math.atan(650/len),0.1,0.4);V.ifov=len<2600?1.4:1.2;
+      V.ix=plan.W/2+dx*(plan.W/2-200);V.iz=plan.D/2+dz*(plan.D/2-200);
+      // step forward out of anything tall that stands where the camera would be
+      for(var i=0;i<30;i++){
+        var hit=plan.items.some(function(it){if(isOpen(it)||!(isTallU(it)||['fridge','tallpanel','boxing','shower','walkin','tall'].indexOf(it.type)>=0))return false;var b=bb(it);return V.ix>b.l-60&&V.ix<b.r+60&&V.iz>b.t-60&&V.iz<b.b+60});
+        if(!hit)break;V.ix-=dx*100;V.iz-=dz*100;
+      }
+      return;
+    }
+    V.mode='orbit';
+    if(view==='front'){V.yaw=prBest([0,P/2,-P/2,P]);V.pitch=0.3}
+    else{V.yaw=prBest([0.55,-0.55,P/2+0.55,P/2-0.55,-P/2+0.55,-P/2-0.55,P-0.55,P+0.55]);V.pitch=0.62}
+    V.dist=v3Fit()*2;
+    for(var n=0;n<60;n++){
+      var d=V.dist;V.dist=d*0.95;var b2=prBox();
+      if(!b2||b2[0]<CW*0.03||b2[1]<CH*0.03||b2[2]>CW*0.97||b2[3]>CH*0.97){V.dist=d;break}
+    }
+  }
+  function prCut(src){
+    var b=prBox(),k=src.width/CW,x0=0,y0=0,x1=CW,y1=CH;
+    if(b){var p=CW*0.025;x0=clamp(b[0]-p,0,CW);y0=clamp(b[1]-p,0,CH);x1=clamp(b[2]+p,0,CW);y1=clamp(b[3]+p,0,CH);if(x1-x0<80||y1-y0<80){x0=0;y0=0;x1=CW;y1=CH}}
+    var c=document.createElement('canvas');c.width=Math.round((x1-x0)*k);c.height=Math.round((y1-y0)*k);
+    c.getContext('2d').drawImage(src,x0*k,y0*k,c.width,c.height,0,0,c.width,c.height);
+    return {img:c.toDataURL('image/jpeg',0.88),w:c.width,h:c.height};
+  }
+  function prTick(){return new Promise(function(res){requestAnimationFrame(function(){res()})})}
+  async function prPhoto(o){
+    PT.lib=await ptLib();PT.st='ready';
+    ptEnsure();ptSize();
+    var C=v3Cam();ptBuild(C);PT.sig='proposal';ptCamera(C);
+    for(;;){
+      await prTick();
+      PT.pt.renderSample();
+      // wait for the graphics chip to finish this pass, so slow phones show true progress and Cancel works at once
+      var g=PT.r.getContext(),fc=g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE,0);g.flush();
+      while(fc&&g.clientWaitSync(fc,0,0)===g.TIMEOUT_EXPIRED){if(o.tick&&o.tick(Math.floor(PT.pt.samples),PR.passes)==='cancel'){g.deleteSync(fc);return null}await prTick()}
+      if(fc)g.deleteSync(fc);
+      ptExposure();
+      var n=PT.pt.samples,a=o.tick?o.tick(Math.floor(n),PR.passes):'';
+      if(a==='cancel')return null;
+      if(n>=PR.passes||(a==='stop'&&n>=4))break;
+    }
+    return prCut(PT.cv);
+  }
+  async function prLive(o){
+    for(var i=0;i<70;i++){
+      if(!glFrame()){
+        // no WebGL here: use the simple drawing instead
+        var on=PT.on,ug=V.useGL;PT.on=false;V.useGL=false;V.on=true;cv.width=CW;cv.height=CH;
+        try{v3Draw();return prCut(cv)}finally{PT.on=on;V.useGL=ug;V.on=false}
+      }
+      if(GL.n>=(GL.maxN||1))break;
+      if(i%4===3)await prTick();
+      if(o.tick&&o.tick(0,0)==='cancel')return null;
+    }
+    return prCut(GL.cv);
+  }
+  // takes one picture away from the screen, then puts the 3D view back as it was
+  async function prShoot(o){
+    if(PR.busy)return null;PR.busy=true;
+    var keep={},asp=CW/CH;for(var k in V)keep[k]=V[k];
+    if(PT.raf){cancelAnimationFrame(PT.raf);PT.raf=0}
+    V.on=false;CW=PR.w;CH=PR.h;DPR=1;
+    try{prAim(o.view,asp);return o.photo?await prPhoto(o):await prLive(o)}
+    finally{
+      for(var j in keep)V[j]=keep[j];if(keep.useGL===undefined)delete V.useGL;
+      V.pts={};PT.sig='';PT.ckey='';PR.busy=false;
+      if(V.on){v3Size();v3Schedule()}
+    }
+  }
+  function prPlanImg(){
+    var kl=layer,km=plan.marks,s='';layer='all';plan.marks=[];
+    try{s=planInner({interactive:false}).svg.replace(/#B3261E/g,'#58595B')
+      // wall units are outlines only, so their names do not print over the units below
+      .replace(/(<g [^>]*><rect[^>]*fill-opacity="0\.45"[^>]*\/>.*?<\/g>)<text.*?<\/text><text.*?<\/text>/g,function(m,g){return g.replace('fill-opacity="0.45"','fill-opacity="0" stroke-opacity="0.4"').replace(/<line[^>]*stroke-dasharray[^>]*>/,'')})}finally{layer=kl;if(km===undefined)delete plan.marks;else plan.marks=km}
+    var m=430,vw=plan.W+2*m,vh=plan.D+2*m,w=Math.round(vw>=vh?2000:2000*vw/vh),h=Math.round(w*vh/vw);
+    s='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="'+(-m)+' '+(-m)+' '+vw+' '+vh+'" font-family="Arial, Helvetica, sans-serif">'+s+'</svg>';
+    return new Promise(function(res,rej){
+      var im=new Image();im.onerror=function(){rej(new Error('plan picture'))};
+      im.onload=function(){var c=document.createElement('canvas');c.width=w;c.height=h;var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);res({img:c.toDataURL('image/jpeg',0.9),w:w,h:h})};
+      im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+    });
+  }
+  function prFacts(){
+    var F=fin(),d=orderData();
+    function f(k,label,extra){return {label:label,name:cname(k,F[k])+(extra||''),hex:F[k]}}
+    return {name:plan.name||'',W:rnd(plan.W),D:rnd(plan.D),H:plan.H?rnd(plan.H):0,surveyId:plan.surveyId||'',
+      finishes:[f('cup','Cupboards',F.gloss?', gloss':', matt'),f('work','Worktop')],
+      sections:d.sections.map(function(s){return {title:s.title,rows:s.rows.map(function(r){return {qty:r.qty,name:r.name,size:r.size}})}})};
+  }
+  var prApi={kind:'kitchen',shoot:prShoot,planImg:prPlanImg,facts:prFacts,
+    ready:function(){return plan.items.some(function(i){return !isOpen(i)&&i.type!=='boxing'})},
+    id:function(){if(!plan.designId){upsertDesign(true);save()}return plan.designId},
+    // changes when the layout or colours change, so old pictures can be spotted
+    sig:function(){var F=fin(),s=JSON.stringify([plan.items,plan.W,plan.D,plan.H||0,Object.keys(FIN_DEF).filter(function(k){return k!=='ceilOn'}).map(function(k){return F[k]})]),h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)}};
+  // what the automatic quote needs from this design
+  prApi.raw=function(){
+    var d=wtCalc(),F=fin(),parts={oven:0,micro:0,grill:0},items=plan.items.filter(function(i){return !isOpen(i)&&i.type!=='boxing'}).map(function(i){
+      var a=isTallU(i)?appOf(i):'';if(a){var q=APP_PARTS[a]||{};Object.keys(q).forEach(function(k){parts[k]+=q[k]})}
+      return {type:i.type,w:i.w,d:i.d,app:a};
+    });
+    var corner=d.joints.filter(function(j){return j.k==='corner'}).length,cuts=0,up=0;
+    d.pieces.forEach(function(p){cuts+=p.cuts.length;if(!p.island)up+=p.len/1000});
+    return {items:items,parts:parts,W:plan.W,D:plan.D,gloss:!!F.gloss,work:cname('work',F.work).toLowerCase(),
+      wt:{pieces:d.pieces.length,corner:corner,straight:d.joints.length-corner,cuts:cuts,upM:up,warn:d.warn,boards:d.packs.map(function(k){return {n:k.boards.length,len:d.O.len,wide:!!k.wide}})}};
+  };
+  $('#qtBtn').addEventListener('click',function(){window.MPS.quote.open(prApi)});
+  $('#propBtn').addEventListener('click',function(){window.MPS.proposal.open(prApi)});
+  $('#v3Prop').addEventListener('click',function(e){e.stopPropagation();window.MPS.proposal.open(prApi,{view:'now',photo:PT.on&&PT.st!=='failed'})});
+
   // ----- load -----
   function adopt(p){
     if(!p||typeof p!=='object'||!Array.isArray(p.items))return;
     plan={name:p.name||'',W:clamp(num(p.W)||4000,ROOMMIN,15000),D:clamp(num(p.D)||3000,ROOMMIN,15000),items:p.items.filter(function(i){return i&&(TYPES[i.type]||OPEN[i.type])}),autoTurn:p.autoTurn!==false,finish:(p.finish&&typeof p.finish==='object')?p.finish:{},designId:p.designId||undefined};
-    ['H','surveyId','marks','measuredOn'].forEach(function(k){if(p[k]!==undefined)plan[k]=p[k]});
+    ['H','surveyId','marks','measuredOn','wt'].forEach(function(k){if(p[k]!==undefined)plan[k]=p[k]});
   }
   loadDesigns();
   try{adopt(JSON.parse(localStorage.getItem('mps_kitchen')||'null'))}catch(e){}
@@ -8011,7 +8858,7 @@ MODS.bath=(function(R,RB){
       designs.push(c);persistDesigns();putDesign(c);renderDesigns();dsgSay('Copied. Open the copy to try a different layout or colours.');
     }else if(a==='del'){
       if(pendingDsgDel!==id){pendingDsgDel=id;renderDesigns();return}
-      designs.splice(idx,1);pendingDsgDel=null;persistDesigns();
+      designs.splice(idx,1);if(window.MPS.proposal)window.MPS.proposal.forget(id);if(window.MPS.quote)window.MPS.quote.forget(id);pendingDsgDel=null;persistDesigns();
       if(store.db){try{dcol().doc(id).delete().catch(function(){})}catch(x){}}
       if(plan.designId===id){plan.designId=undefined;save()}
       renderDesigns();dsgSay('Deleted.');
@@ -9356,6 +10203,140 @@ function ptFrame(){
   }catch(e){PT.st='failed';PT.err=String(e&&e.message||e);try{console.error('[PT]',e)}catch(x){}if(PT.cv)PT.cv.style.display='none';return false}
 }
 $('#v3Photo').addEventListener('click',ptToggle);
+
+  // ----- customer proposal: pictures, plan and lists handed to the proposal sheet -----
+  // The sheet and the PDF live in one shared place (window.MPS.proposal); this part knows this planner.
+  var PR={busy:false,passes:160,w:1500,h:1000};
+  // how much of the fitted furniture faces a camera standing in direction y
+  function prScore(y){
+    var t=0;plan.items.forEach(function(it){
+      if(isOpen(it)||it.type==='boxing'||!TYPES[it.type].orient)return;
+      var a=it.rot*Math.PI/180;t+=it.w*Math.max(0,-Math.sin(a)*Math.sin(y)+Math.cos(a)*Math.cos(y));
+    });return t;
+  }
+  function prBest(list){var b=list[0],s=prScore(b);list.forEach(function(y){var v=prScore(y);if(v>s+1){s=v;b=y}});return b}
+  // the part of the picture that holds the room: [left, top, right, bottom], or null when the camera is inside it
+  function prBox(){
+    if(V.mode==='inside')return null;
+    var C=v3Cam(),W=plan.W,D=plan.D,H=plan.H||2400,r=[1e9,1e9,-1e9,-1e9],ok=true;
+    [[-WT,-WT,C.pos[2]>0||C.pos[0]>0],[W+WT,-WT,C.pos[2]>0||C.pos[0]<W],[-WT,D+WT,C.pos[2]<D||C.pos[0]>0],[W+WT,D+WT,C.pos[2]<D||C.pos[0]<W]].forEach(function(c){
+      [0,c[2]?H:110].forEach(function(y){var p=proj(C,[c[0],y,c[1]]);if(!p){ok=false;return}r[0]=Math.min(r[0],p[0]);r[1]=Math.min(r[1],p[1]);r[2]=Math.max(r[2],p[0]);r[3]=Math.max(r[3],p[1])});
+    });
+    return ok?r:null;
+  }
+  function prAim(view,oldAsp){
+    if(view==='now'){
+      if(V.mode==='inside')V.ifov=Math.min(V.ifov,1.2);
+      else V.dist*=Math.min(1,oldAsp)/Math.min(1,CW/CH);
+      return;
+    }
+    var P=Math.PI;
+    if(view==='inside'){
+      var y=prBest([0,P/2,-P/2,P]),dx=Math.sin(y),dz=Math.cos(y);
+      var len=Math.abs(dx)*plan.W+Math.abs(dz)*plan.D;
+      V.mode='inside';V.iyaw=-y;V.ip=-clamp(Math.atan(650/len),0.1,0.4);V.ifov=len<2600?1.4:1.2;
+      V.ix=plan.W/2+dx*(plan.W/2-200);V.iz=plan.D/2+dz*(plan.D/2-200);
+      // step forward out of anything tall that stands where the camera would be
+      for(var i=0;i<30;i++){
+        var hit=plan.items.some(function(it){if(isOpen(it)||!(isTallU(it)||['fridge','tallpanel','boxing','shower','walkin','tall'].indexOf(it.type)>=0))return false;var b=bb(it);return V.ix>b.l-60&&V.ix<b.r+60&&V.iz>b.t-60&&V.iz<b.b+60});
+        if(!hit)break;V.ix-=dx*100;V.iz-=dz*100;
+      }
+      return;
+    }
+    V.mode='orbit';
+    if(view==='front'){V.yaw=prBest([0,P/2,-P/2,P]);V.pitch=0.3}
+    else{V.yaw=prBest([0.55,-0.55,P/2+0.55,P/2-0.55,-P/2+0.55,-P/2-0.55,P-0.55,P+0.55]);V.pitch=0.62}
+    V.dist=v3Fit()*2;
+    for(var n=0;n<60;n++){
+      var d=V.dist;V.dist=d*0.95;var b2=prBox();
+      if(!b2||b2[0]<CW*0.03||b2[1]<CH*0.03||b2[2]>CW*0.97||b2[3]>CH*0.97){V.dist=d;break}
+    }
+  }
+  function prCut(src){
+    var b=prBox(),k=src.width/CW,x0=0,y0=0,x1=CW,y1=CH;
+    if(b){var p=CW*0.025;x0=clamp(b[0]-p,0,CW);y0=clamp(b[1]-p,0,CH);x1=clamp(b[2]+p,0,CW);y1=clamp(b[3]+p,0,CH);if(x1-x0<80||y1-y0<80){x0=0;y0=0;x1=CW;y1=CH}}
+    var c=document.createElement('canvas');c.width=Math.round((x1-x0)*k);c.height=Math.round((y1-y0)*k);
+    c.getContext('2d').drawImage(src,x0*k,y0*k,c.width,c.height,0,0,c.width,c.height);
+    return {img:c.toDataURL('image/jpeg',0.88),w:c.width,h:c.height};
+  }
+  function prTick(){return new Promise(function(res){requestAnimationFrame(function(){res()})})}
+  async function prPhoto(o){
+    PT.lib=await ptLib();PT.st='ready';
+    ptEnsure();ptSize();
+    var C=v3Cam();ptBuild(C);PT.sig='proposal';ptCamera(C);
+    for(;;){
+      await prTick();
+      PT.pt.renderSample();
+      // wait for the graphics chip to finish this pass, so slow phones show true progress and Cancel works at once
+      var g=PT.r.getContext(),fc=g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE,0);g.flush();
+      while(fc&&g.clientWaitSync(fc,0,0)===g.TIMEOUT_EXPIRED){if(o.tick&&o.tick(Math.floor(PT.pt.samples),PR.passes)==='cancel'){g.deleteSync(fc);return null}await prTick()}
+      if(fc)g.deleteSync(fc);
+      ptExposure();
+      var n=PT.pt.samples,a=o.tick?o.tick(Math.floor(n),PR.passes):'';
+      if(a==='cancel')return null;
+      if(n>=PR.passes||(a==='stop'&&n>=4))break;
+    }
+    return prCut(PT.cv);
+  }
+  async function prLive(o){
+    for(var i=0;i<70;i++){
+      if(!glFrame()){
+        // no WebGL here: use the simple drawing instead
+        var on=PT.on,ug=V.useGL;PT.on=false;V.useGL=false;V.on=true;cv.width=CW;cv.height=CH;
+        try{v3Draw();return prCut(cv)}finally{PT.on=on;V.useGL=ug;V.on=false}
+      }
+      if(GL.n>=(GL.maxN||1))break;
+      if(i%4===3)await prTick();
+      if(o.tick&&o.tick(0,0)==='cancel')return null;
+    }
+    return prCut(GL.cv);
+  }
+  // takes one picture away from the screen, then puts the 3D view back as it was
+  async function prShoot(o){
+    if(PR.busy)return null;PR.busy=true;
+    var keep={},asp=CW/CH;for(var k in V)keep[k]=V[k];
+    if(PT.raf){cancelAnimationFrame(PT.raf);PT.raf=0}
+    V.on=false;CW=PR.w;CH=PR.h;DPR=1;
+    try{prAim(o.view,asp);return o.photo?await prPhoto(o):await prLive(o)}
+    finally{
+      for(var j in keep)V[j]=keep[j];if(keep.useGL===undefined)delete V.useGL;
+      V.pts={};PT.sig='';PT.ckey='';PR.busy=false;
+      if(V.on){v3Size();v3Schedule()}
+    }
+  }
+  function prPlanImg(){
+    var kl=layer,km=plan.marks,s='';layer='all';plan.marks=[];
+    try{s=planInner({interactive:false}).svg.replace(/#B3261E/g,'#58595B')
+      // wall units are outlines only, so their names do not print over the units below
+      .replace(/(<g [^>]*><rect[^>]*fill-opacity="0\.45"[^>]*\/>.*?<\/g>)<text.*?<\/text><text.*?<\/text>/g,function(m,g){return g.replace('fill-opacity="0.45"','fill-opacity="0" stroke-opacity="0.4"').replace(/<line[^>]*stroke-dasharray[^>]*>/,'')})}finally{layer=kl;if(km===undefined)delete plan.marks;else plan.marks=km}
+    var m=430,vw=plan.W+2*m,vh=plan.D+2*m,w=Math.round(vw>=vh?2000:2000*vw/vh),h=Math.round(w*vh/vw);
+    s='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="'+(-m)+' '+(-m)+' '+vw+' '+vh+'" font-family="Arial, Helvetica, sans-serif">'+s+'</svg>';
+    return new Promise(function(res,rej){
+      var im=new Image();im.onerror=function(){rej(new Error('plan picture'))};
+      im.onload=function(){var c=document.createElement('canvas');c.width=w;c.height=h;var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);res({img:c.toDataURL('image/jpeg',0.9),w:w,h:h})};
+      im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+    });
+  }
+  function prFacts(){
+    var F=fin(),d=orderData();
+    function f(k,label,extra){return {label:label,name:cname(k,F[k])+(extra||''),hex:F[k]}}
+    return {name:plan.name||'',W:rnd(plan.W),D:rnd(plan.D),H:plan.H?rnd(plan.H):0,surveyId:plan.surveyId||'',
+      finishes:[f('floor','Floor'),f('wall','Walls',F.tiles!==false?', tiled':', painted')].concat(plan.items.some(function(i){return i.type==='vanity'||i.type==='tall'})?[f('cup','Vanity and storage',F.gloss?', gloss':', matt')]:[],plan.items.some(function(i){return i.type==='vanity'})?[f('work','Vanity top')]:[],[f('tap','Taps and fittings')]),
+      sections:d.sections.map(function(s){return {title:s.title,rows:s.rows.map(function(r){return {qty:r.qty,name:r.name,size:r.size}})}})};
+  }
+  var prApi={kind:'bathroom',shoot:prShoot,planImg:prPlanImg,facts:prFacts,
+    ready:function(){return plan.items.some(function(i){return !isOpen(i)&&i.type!=='boxing'})},
+    id:function(){if(!plan.designId){upsertDesign(true);save()}return plan.designId},
+    // changes when the layout or colours change, so old pictures can be spotted
+    sig:function(){var F=fin(),s=JSON.stringify([plan.items,plan.W,plan.D,plan.H||0,Object.keys(FIN_DEF).filter(function(k){return k!=='ceilOn'}).map(function(k){return F[k]})]),h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)}};
+  // what the automatic quote needs from this design
+  prApi.raw=function(){
+    var E=estimate(),F=fin();
+    return {items:plan.items.filter(function(i){return !isOpen(i)&&i.type!=='boxing'}).map(function(i){return {type:i.type,w:i.w,d:i.d}}),floor:E.floor,wall:E.wallA,tiled:F.tiles!==false,HRS:HRS};
+  };
+  $('#qtBtn').addEventListener('click',function(){window.MPS.quote.open(prApi)});
+  $('#propBtn').addEventListener('click',function(){window.MPS.proposal.open(prApi)});
+  $('#v3Prop').addEventListener('click',function(e){e.stopPropagation();window.MPS.proposal.open(prApi,{view:'now',photo:PT.on&&PT.st!=='failed'})});
 
   // ----- load -----
   function adopt(p){
@@ -11014,6 +11995,629 @@ MODS.meas=(function(R,RB){
   renderList();
   try{var last=localStorage.getItem('mps_meas_open');if(last&&S.get(last)){openForm(last)}}catch(e){}
 });
+
+// ======================= Customer proposal: one sheet and one PDF, used by both planners =======================
+// Text is kept with the other app data (mps_props). Pictures are too big for that, so they stay in this browser (IndexedDB).
+window.MPS.proposal=(function(){
+  var U=window.MPSU,esc=U.esc,R=null,$=null,S=U.store('mps_props','pp_'),A=null,rec=null,pics=[],stop='',working=false,saveT=0,dbp=null,mem={};
+  var VIEWS={corner:'View from the corner',front:'Straight on',inside:'From inside the room',now:'Your new room'};
+
+  // ----- pictures on this device -----
+  function idb(){
+    if(!dbp)dbp=new Promise(function(res,rej){var r=indexedDB.open('mps_proppics',1);r.onupgradeneeded=function(){r.result.createObjectStore('p')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}});
+    return dbp;
+  }
+  async function picsGet(id){
+    if(mem[id])return mem[id];
+    try{var d=await idb();return await new Promise(function(res,rej){var q=d.transaction('p').objectStore('p').get(id);q.onsuccess=function(){res(q.result||[])};q.onerror=function(){rej(q.error)}})}catch(e){return []}
+  }
+  async function picsPut(id,L){
+    mem[id]=L;
+    try{var d=await idb();await new Promise(function(res,rej){var t=d.transaction('p','readwrite');if(L)t.objectStore('p').put(L,id);else t.objectStore('p').delete(id);t.oncomplete=res;t.onerror=t.onabort=function(){rej(t.error)}});return true}catch(e){return false}
+  }
+
+  // ----- sheet -----
+  function mount(){
+    if(R)return;
+    var h=document.createElement('div');h.id='propHost';R=h.attachShadow({mode:'open'});
+    R.appendChild(document.getElementById('tpl-prop').content.cloneNode(true));document.body.appendChild(h);
+    $=function(s){return R.querySelector(s)};
+    $('#close').addEventListener('click',close);
+    $('#std').addEventListener('click',function(){standard()});
+    $('#fromQuote').addEventListener('click',function(){flush();window.MPS.quote.open(A)});
+    $('#save').addEventListener('click',function(){output('save')});
+    $('#share').addEventListener('click',function(){output('share')});
+    $('#bUse').addEventListener('click',function(){stop='stop'});
+    $('#bStop').addEventListener('click',function(){stop='cancel'});
+    try{$('#share').hidden=!(!window.claude&&navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]}))}catch(e){}
+    R.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      if(b.dataset.photo)take([{view:b.dataset.photo,photo:true}]);
+      if(b.dataset.copy&&rec)U.copy(sendText()).then(function(ok){say(ok?'Message copied.':'Could not copy the message.')});
+      if(b.dataset.p){
+        var i=+b.closest('.pic').dataset.i;
+        if(b.dataset.p==='first')pics.unshift(pics.splice(i,1)[0]);else pics.splice(i,1);
+        keepPics();drawPics();
+      }
+    });
+    R.addEventListener('input',function(e){
+      var t=e.target;
+      if(t.dataset.cap!==undefined){pics[+t.closest('.pic').dataset.i].cap=t.value;clearTimeout(saveT);saveT=setTimeout(function(){keepPics();store()},600);return}
+      if(t.id==='name'){var c=U.custByName(t.value);rec.custId=c?c.id:'';if(c&&c.addr&&!$('#addr').value.trim())$('#addr').value=c.addr}
+      read();clearTimeout(saveT);saveT=setTimeout(store,600);
+    });
+    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush()});
+    window.addEventListener('pagehide',flush);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#sheet').hidden&&!working){e.stopPropagation();close()}});
+  }
+  function say(t){$('#msg').textContent=t}
+  function store(){saveT=0;if(rec)S.put(rec)}
+  function flush(){if(saveT){clearTimeout(saveT);keepPics();store()}}
+  async function keepPics(){if(rec&&!await picsPut(rec.designId,pics.slice()))say('These pictures could not be stored on this device. Save the PDF before you close the app.')}
+  function close(){if(working)return;flush();$('#sheet').hidden=true}
+  function read(){
+    ['name','addr','intro','price','priceNote','notes'].forEach(function(k){rec[k]=$('#'+k).value});
+    rec.plan=$('#oPlan').checked;rec.list=$('#oList').checked;rec.sizes=$('#oSizes').checked;$('#oSizes').disabled=!rec.list;
+  }
+  function firstGuess(f){
+    var m=null;try{(JSON.parse(localStorage.getItem('mps_survey')||'[]')||[]).forEach(function(s){if(s.id===f.surveyId)m=s})}catch(e){}
+    if(m&&(m.name||m.custId)){var c=U.cust(m.custId);return {name:String(m.name||(c&&c.name)||''),addr:String(m.addr||(c&&c.addr)||''),custId:m.custId||''}}
+    var n=f.name.replace(/\s*\(copy\)\s*/gi,' ').replace(/['\u2019]s?\s+(?=(new\s+)?(kitchen|bathroom)\b)/i,' ').replace(/\b(new\s+)?(kitchen|bathroom|ensuite|en-suite)\b.*$/i,'').trim(),k=U.custByName(n);
+    return {name:k?k.name:n,addr:k?k.addr||'':'',custId:k?k.id:''};
+  }
+  async function open(api,shot,fill){
+    mount();if(working)return;flush();
+    A=api;say('');$('#send').innerHTML='';
+    $('#sheet').hidden=false;$('#sheet').scrollTop=0;
+    if(!api.ready()){
+      $('#sheet').hidden=true;busy('Add some '+(api.kind==='kitchen'?'units':'fittings')+' to the plan first.','Then come back here to make the proposal.',true);return;
+    }
+    var id=api.id(),f=api.facts();
+    rec=S.get('pp_'+id);
+    if(!rec){
+      var g=firstGuess(f);
+      rec={id:'pp_'+id,designId:id,kind:api.kind,name:g.name,addr:g.addr,custId:g.custId,price:'',priceNote:'',plan:true,list:true,sizes:false,
+        intro:'Thank you for asking us to design your new '+api.kind+'. This proposal shows how it will look, the layout and what is included.',
+        notes:'All sizes will be checked on site before anything is ordered.'};
+    }
+    if(fill){rec.price=fill.price;rec.priceNote=fill.priceNote;S.put(rec);say('Price added from your automatic quote.')}
+    $('#which').textContent=(f.name||'Untitled '+api.kind)+', '+f.W+' x '+f.D+' mm';
+    ['name','addr','intro','price','priceNote','notes'].forEach(function(k){$('#'+k).value=rec[k]||''});
+    $('#oPlan').checked=rec.plan!==false;$('#oList').checked=rec.list!==false;$('#oSizes').checked=!!rec.sizes;$('#oSizes').disabled=rec.list===false;
+    $('#custs').innerHTML=U.custs().map(function(c){return '<option value="'+esc(c.name)+'"></option>'}).join('');
+    pics=[];drawPics();
+    var L=await picsGet(id);if(!rec||rec.designId!==id)return;
+    pics=L.slice();drawPics();
+    if(shot)await take([shot]);
+  }
+  function drawPics(){
+    var sg=A.sig();
+    $('#noPics').hidden=!!pics.length;
+    $('#pics').innerHTML=pics.map(function(p,i){
+      return '<div class="pic" data-i="'+i+'"><img alt="" src="'+esc(p.img)+'"><input data-cap aria-label="Caption" value="'+esc(p.cap)+'">'+
+        (p.sig!==sg?'<span class="tag amber">Design changed since this picture</span>':'')+
+        '<div class="btns">'+(i?'<button type="button" class="btn ghost small" data-p="first">Put on cover</button>':'<span class="tag" style="align-self:center">Cover picture</span>')+'<button type="button" class="btn danger small" data-p="del">Remove</button></div></div>';
+    }).join('');
+  }
+
+  // ----- taking pictures -----
+  function busy(t,h,note){
+    $('#busy').hidden=false;$('#bMsg').textContent=t;$('#bHint').textContent=h||'';$('#bBar').hidden=!!note;$('#bUse').hidden=true;$('#bStop').textContent=note?'OK':'Cancel';
+    if(note)$('#bStop').addEventListener('click',function(){$('#busy').hidden=true},{once:true});
+  }
+  async function take(list){
+    if(working)return false;working=true;stop='';
+    var done=0,why='';
+    try{
+      for(var i=0;i<list.length;i++){
+        var q=list[i],many=list.length>1?' '+(i+1)+' of '+list.length:'';
+        busy(q.photo?'Making the photo render':'Taking picture'+many,q.photo?'Keep this screen open. The picture gets cleaner with every pass.':'');
+        $('#bBar').value=i/list.length;
+        await new Promise(function(r){setTimeout(r,30)});
+        var p=null;
+        try{
+          p=await A.shoot({view:q.view,photo:q.photo,tick:function(n,of){
+            if(of){$('#bBar').value=n/of;$('#bMsg').textContent='Making the photo render, pass '+n+' of '+of;$('#bUse').hidden=n<25}
+            return stop;
+          }});
+        }catch(e){try{console.error('[proposal]',e)}catch(x){}why=q.photo?'Photo renders do not work on this device. Use the standard views instead.':'The 3D picture could not be made on this device.'}
+        if(!p)break;
+        p.cap=VIEWS[q.view];p.sig=A.sig();p.photo=!!q.photo;pics.push(p);done++;
+      }
+    }finally{working=false;$('#busy').hidden=true}
+    if(done){await keepPics();store()}
+    drawPics();say(why||(done?(done>1?done+' pictures added.':'Picture added.'):''));
+    return done===list.length;
+  }
+  function standard(){return take([{view:'corner'},{view:'front'},{view:'inside'}])}
+
+  // ----- the PDF -----
+  // the PDF's built-in font only has western European letters
+  function T(s){return String(s==null?'':s).replace(/[\u2010\u2011\u2012\u2212]/g,'-').replace(/[\u00a0\u2009\u202f]/g,' ').replace(/\r/g,'').replace(/[^\n\x20-\x7e\u00a1-\u00ff\u2013\u2014\u2018\u2019\u201c\u201d\u2022\u20ac]/g,'')}
+  async function build(){
+    var J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;
+    var f=A.facts(),biz=U.biz(),kind=rec.kind,Kind=kind.charAt(0).toUpperCase()+kind.slice(1),who=T(rec.name).trim(),bn=T(biz.name||'Mahmood Property Services');
+    var p=new J({unit:'mm',format:'a4',compress:true}),M=15,X=195,CWd=X-M,BOT=276,y;
+    var GOLD=[195,154,45],CH=[88,89,91],INK=[34,34,34],GREY=[110,110,110],PALE=[244,242,236];
+    var logoEl=document.querySelector('.hubnav img'),LOGO=logoEl?logoEl.src:'';
+    p.setProperties({title:Kind+' proposal'+(who?' for '+who:''),author:bn});
+    function font(w,s,c){p.setFont('helvetica',w);p.setFontSize(s);p.setTextColor(c[0],c[1],c[2])}
+    function fill(c){p.setFillColor(c[0],c[1],c[2])}
+    function page(){p.addPage();if(LOGO)p.addImage(LOGO,'PNG',M,10,27.3,12,'logo');font('normal',10,GREY);p.text(Kind+' proposal'+(who?' for '+who:''),X,18,{align:'right'});fill(GOLD);p.rect(M,25,CWd,0.8,'F');y=36}
+    function need(h){if(y+h>BOT)page()}
+    function title(t){font('bold',16,CH);p.text(t,M,y);y+=7}
+    // a picture on a pale panel, as wide as the page
+    function picture(q,maxH){
+      var k=Math.min(CWd/q.w,maxH/q.h),w=q.w*k,h=q.h*k;
+      if(w<CWd-0.5){fill(PALE);p.rect(M,y,CWd,h,'F')}
+      p.addImage(q.img,'JPEG',M+(CWd-w)/2,y,w,h,undefined,'FAST');y+=h;
+    }
+    function para(t,x,w,size,c){
+      font('normal',size||11,c||INK);var lh=(size||11)*0.46;
+      p.splitTextToSize(T(t),w).forEach(function(l){if(y+lh>BOT)page();font('normal',size||11,c||INK);p.text(l,x,y);y+=lh});
+    }
+    // cover
+    if(LOGO)p.addImage(LOGO,'PNG',M,14,45.5,20,'logo');
+    font('bold',24,CH);p.text(Kind+' proposal',X,24,{align:'right'});
+    font('normal',10,INK);p.text(U.dTxt(U.today()),X,31,{align:'right'});
+    fill(GOLD);p.rect(M,40,CWd,1.2,'F');
+    y=54;font('bold',20,INK);
+    var tl=p.splitTextToSize(who?'Your new '+kind+', '+who:'Your new '+kind,CWd);p.text(tl,M,y);y+=(tl.length-1)*8.5+6;
+    if(pics[0]){picture(pics[0],118);if(pics[0].cap){y+=5;font('normal',9,GREY);p.text(T(pics[0].cap),M,y)}y+=11}
+    function party(t,n,b,x){font('bold',10,GREY);p.text(t,x,y);font('bold',11,INK);p.text(p.splitTextToSize(T(n),82)[0]||'',x,y+6);font('normal',10,INK);var L=T(b).trim()?p.splitTextToSize(T(b).trim(),82).slice(0,6):[];if(L.length)p.text(L,x,y+11.5);return 11.5+L.length*4.6}
+    var a=party('Prepared by',bn,[biz.address,biz.phone,biz.email].filter(Boolean).join('\n'),M),b=who||rec.addr?party('Prepared for',who,rec.addr,110):0;
+    y+=Math.max(a,b)+6;
+    if(T(rec.intro).trim())para(rec.intro.trim(),M,CWd);
+    // the rest of the pictures, two to a page
+    if(pics.length>1){
+      page();title('Your design');
+      pics.slice(1).forEach(function(q){
+        var h=Math.min(100,CWd*q.h/q.w);need(h+6);
+        picture(q,100);y+=5;if(q.cap){font('normal',9,GREY);p.text(T(q.cap),M,y)}y+=9;
+      });
+    }
+    if(pics.length){font('normal',9,GREY);p.text('Pictures are computer images of the design. Colours can look slightly different in real life.',M,281)}
+    // plan
+    if(rec.plan!==false){
+      var pl=await A.planImg(),ph=Math.min(150,CWd*pl.h/pl.w);
+      if(pics.length>1||y+ph+20>BOT)page();
+      title('Floor plan');font('normal',10,INK);p.text('Room '+f.W+' x '+f.D+' mm'+(f.H?', ceiling '+f.H+' mm':'')+'. The gold edge is the front of each '+(kind==='kitchen'?'unit. Dashed boxes are on the wall.':'item. Dashed boxes are on the wall.'),M,y);y+=4;
+      var k=Math.min(CWd/pl.w,150/pl.h);p.addImage(pl.img,'JPEG',M+(CWd-pl.w*k)/2,y,pl.w*k,pl.h*k,undefined,'FAST');y+=pl.h*k+10;
+    }
+    // finishes and list
+    if(f.finishes.length){
+      need(34);title('Colours and finishes');
+      f.finishes.forEach(function(q,i){
+        if(i%2===0&&i)y+=14;if(i%2===0)need(14);var x=i%2?110:M,c=/^#[0-9a-f]{6}$/i.test(q.hex)?parseInt(q.hex.slice(1),16):0xffffff;
+        p.setFillColor(c>>16&255,c>>8&255,c&255);p.setDrawColor(190,188,182);p.rect(x,y-1,14,10,'FD');
+        font('normal',9,GREY);p.text(q.label,x+18,y+2.4);font('bold',11,INK);p.text(T(q.name),x+18,y+7.6);
+      });
+      y+=22;
+    }
+    if(rec.list!==false&&f.sections.length){
+      need(30);title("What's included");
+      f.sections.forEach(function(s){
+        need(15);fill(PALE);p.rect(M,y-1,CWd,7,'F');font('bold',10,CH);p.text(T(s.title),M+2,y+3.8);
+        if(rec.sizes)p.text('Size (mm)',X-2,y+3.8,{align:'right'});y+=6;
+        s.rows.forEach(function(r){
+          need(7);font('normal',10.5,INK);p.text(String(r.qty),M+7,y+4.8,{align:'right'});p.text(T(r.name),M+12,y+4.8);
+          if(rec.sizes&&r.size)p.text(T(r.size),X-2,y+4.8,{align:'right'});
+          p.setDrawColor(228,226,220);p.setLineWidth(0.2);p.line(M,y+7,X,y+7);y+=7;
+        });
+        y+=5;
+      });
+      y+=4;
+    }
+    // price, notes, contact
+    var pr=U.num(rec.price);
+    if(pr>0){
+      need(24);fill(GOLD);p.rect(M,y,CWd,14,'F');font('bold',14,INK);p.text('Price',M+4,y+9);
+      var nt=T(rec.priceNote).trim();if(nt){font('normal',11,INK);p.text(p.splitTextToSize(nt,100)[0],M+22,y+8.8)}
+      font('bold',16,INK);p.text(U.gbp.format(pr),X-4,y+9.2,{align:'right'});y+=24;
+    }
+    if(T(rec.notes).trim()){need(18);title('Notes');para(rec.notes.trim(),M,CWd);y+=6}
+    var how=[biz.phone?'call '+biz.phone:'',biz.email?'email '+biz.email:''].filter(Boolean).join(' or ');
+    if(how){need(16);title('Questions or changes?');para(how.charAt(0).toUpperCase()+how.slice(1)+'.',M,CWd)}
+    var n=p.getNumberOfPages();
+    for(var i=1;i<=n;i++){p.setPage(i);font('normal',9,GREY);p.text(bn,M,288);p.text('Page '+i+' of '+n,X,288,{align:'right'})}
+    return p.output('blob');
+  }
+  function fname(){var c=T(rec.name).replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');return 'Proposal-'+(c?c+'-':'')+rec.kind+'.pdf'}
+  function sendText(){return 'Hi '+U.firstName(rec.name)+', here is the proposal for your new '+rec.kind+'. Let me know what you think or if you would like anything changed. '+(U.biz().name||'Mahmood Property Services')}
+  async function output(how){
+    if(working)return;
+    read();clearTimeout(saveT);store();$('#send').innerHTML='';
+    if(!pics.length&&!await standard()&&!pics.length){if(!$('#msg').textContent)say('Cancelled, nothing was saved.');return}
+    say('Making your PDF…');
+    var blob=null;try{blob=await build()}catch(e){try{console.error('[proposal]',e)}catch(x){}}
+    if(!blob){say('The PDF could not be made. Check your connection and try again.');return}
+    if(how==='share'){
+      try{await navigator.share({files:[new File([blob],fname(),{type:'application/pdf'})],title:fname()});say('')}
+      catch(e){say(e&&e.name==='AbortError'?'':'Could not share it. Use Save as PDF instead.')}
+      return;
+    }
+    var res=await window.MPS.saveFile(fname(),blob);
+    if(res==='declined'){say('Cancelled, nothing was saved.');return}
+    if(res!=='saved'){say('Could not save the PDF.');return}
+    say('PDF saved to your downloads. Attach it to your message:');
+    var c=U.cust(rec.custId)||U.custByName(rec.name)||{};
+    $('#send').innerHTML='<div class="btns">'+U.sendBtns(c,sendText(),'Your '+rec.kind+' proposal').replace('>Copy<','>Copy message<')+'</div>';
+  }
+  // who the design is for: what the proposal says, or a best guess
+  function who(api){var r=S.get('pp_'+api.id());return r&&(r.name||r.addr)?{name:r.name||'',addr:r.addr||'',custId:r.custId||''}:firstGuess(api.facts())}
+  return {open:open,close:function(){if(R)close()},who:who,forget:function(id){S.del('pp_'+id);picsPut(id,null)}};
+})();
+
+// ---------- automatic quote: prices a kitchen or bathroom design ----------
+// The planners hand over what is in the design (raw()); this part turns it into priced lines.
+// Materials are what the business pays, including VAT. Markup, contingency and rounding work as in Pricing.
+// A line's price comes from, in order: this quote, his own saved price, then the starting price below.
+window.MPS.quote=(function(){
+  var U=window.MPSU,esc=U.esc,num=U.num,r2=U.r2,S=U.store('mps_quotes','qt_',function(){if(R&&!$('#sheet').hidden&&!saveT&&!edit){var x=S.get(rec.id);if(x)rec=x;draw()}});
+  var R=null,$=null,A=null,rec=null,T=null,edit='',saveT=0,arm=false;
+
+  // starting prices, checked on the shops' websites on 24 Dec 2026 unless the line says otherwise
+  var RD='RD Furniture, matt slab',TS='Toolstation',SF='Screwfix',EST='Your kitchen estimate, 28 Nov 2026';
+  var W_BASE={150:75,200:80,250:80,300:90,350:90,400:100,450:105,500:110,600:115,700:125,800:130,900:135,1000:140,1200:160};
+  var W_DRAW={300:145,350:150,400:155,450:160,500:165,600:170,700:185,800:190,900:195,1000:200};
+  var W_WALL={150:60,200:65,250:65,300:75,350:75,400:80,450:80,500:90,600:95,700:105,800:110,900:115,1000:120,1200:140};
+  var W_TALL={300:155,350:160,400:165,450:170,500:175,600:180};
+  var W_VAN={400:109.98,550:146.48,650:182.98,800:303.49};
+  // the smallest size on the list that is wide enough
+  function sized(tab,w){
+    var k=Object.keys(tab).map(Number).sort(function(a,b){return a-b}),i;
+    for(i=0;i<k.length;i++)if(k[i]>=w-5)return {w:k[i],p:tab[k[i]],over:false};
+    return {w:k[k.length-1],p:tab[k[k.length-1]],over:true};
+  }
+  function maker(){
+    var L=[],by={};
+    // o: opt = switched by an option, guess = price is only a guess
+    function add(key,g,n,q,u,p,src,o){
+      o=o||{};if(!(q>0))return;
+      if(by[key]){by[key].q=r2(by[key].q+q);return}
+      by[key]={key:key,g:g,n:n,q:r2(q),u:u,p:p,src:src,opt:o.opt||'',guess:!!o.guess,c:o.c};L.push(by[key]);
+    }
+    function wide(kind,g,n,tab,w,q,src,max){
+      var s=sized(tab,w),odd=Math.abs(s.w-w)>5;
+      if(s.over&&max)add(kind+':'+Math.round(w),g,n+' '+Math.round(w)+' mm',q,'each',Math.round(s.p*w/s.w/5)*5,'Wider than the price list, worked out from '+s.w+' mm',{guess:true});
+      else add(kind+':'+s.w+(odd?'/'+Math.round(w):''),g,n+' '+Math.round(w)+' mm',q,'each',s.p,src+(odd?', '+s.w+' mm size':''));
+    }
+    function lab(key,n,h,opt){add('h:'+key,'lab',n,Math.round(h*4)/4,'h',0,'',{opt:opt})}
+    return {L:L,add:add,wide:wide,lab:lab};
+  }
+
+  // ----- kitchen -----
+  function takeKit(f){
+    var m=maker(),add=m.add,lab=m.lab,notes=[],hF=0,hP=0,fronts=0,front=0,foot=0,has={},n=0;
+    f.items.forEach(function(it){
+      var t=it.type,two=it.w>600?2:1;has[t]=(has[t]||0)+1;
+      if(['base','drawer3','corner','sink','tall','oven','island'].indexOf(t)>=0)foot+=it.w*it.d/1e6;
+      if(t==='base'||t==='sink'){m.wide('base','units','Base unit',W_BASE,it.w,1,RD,true);fronts+=two;front+=it.w;hF+=1.25;n++}
+      if(t==='drawer3'){m.wide('drawer','units','3 drawer base unit',W_DRAW,it.w,1,RD,true);fronts+=3;front+=it.w;hF+=1.25;n++}
+      if(t==='corner'){add('corner','units','Corner base unit',1,'each',163.34,TS+', blind corner 1000 mm');fronts+=1;front+=Math.max(0,it.w-600);hF+=1.75;n++}
+      if(t==='tall'||t==='oven'){
+        if(it.app==='none')m.wide('tall','units','Tall larder unit',W_TALL,it.w,1,RD,true);
+        else add('tallapp','units','Tall housing for built-in appliances',1,'each',180,RD+', oven housing');
+        fronts+=2;front+=it.w;hF+=2;n++;
+      }
+      if(t==='wall'){m.wide('wall','units','Wall unit',W_WALL,it.w,1,RD,true);fronts+=two;hF+=1.25;n++}
+      if(t==='island'){add('island','units','Island units and panels, per metre of length',r2(it.w/1000),'m',230,'Guess from base unit prices',{guess:true});fronts+=Math.ceil(it.w/500);front+=2*(it.w+it.d);hF+=2.5*it.w/1000;n++}
+      if(t==='endpanel'){add('endpanel','units','End panel, base',1,'each',50,RD);hF+=0.25}
+      if(t==='tallpanel'){add('tallpanel','units','End panel, tall',1,'each',70,RD);hF+=0.25}
+      if(t==='wallpanel'){add('wallpanel','units','End panel, wall unit',1,'each',35,RD);hF+=0.25}
+      if(t==='filler'){add('filler','units','Filler panel',1,'each',20,'Guess',{guess:true});hF+=0.25}
+    });
+    if(front>0)add('plinth','units','Plinth, 2 m length',Math.ceil(front/2000),'each',35,RD);
+    add('handle','units','Handles',fronts,'each',3,EST);
+    if(n)add('fix','units','Fixings, sealant and bits',1,'lot',75,EST);
+    var w=f.wt;
+    w.boards.forEach(function(b){
+      var std=!b.wide,L=Math.round(b.len);
+      add('board:'+L+(std?'':':wide'),'work',(std?'Worktop board ':'Wide worktop board ')+L+' mm, '+f.work,b.n,'each',std?Math.round(110*L/3000):Math.round(165*L/3000),
+        std&&L===3000?'Laminate 3 m board, Wickes. '+EST:'Guess for laminate',{guess:!std||L!==3000});
+    });
+    if(w.pieces){
+      add('wtkit','work','Joint kits, edging and sealant',1,'lot',40,EST);
+      add('upstand','work','Matching upstand, 3 m length',Math.ceil(w.upM/3),'each',60,EST,{opt:'upstand'});
+    }
+    if(has.hob)add('splash','work','Glass splashback behind the hob',has.hob,'each',79.98,TS+'. '+EST,{opt:'upstand'});
+    add('sinkkit','appl','Sink, tap and waste kit',has.sink||0,'each',119.48,'B&Q. '+EST,{c:'Sink and tap'});
+    if(has.sink||has.wash||has.dish)add('plumb','appl','Pipe, valves and fittings',1,'lot',60,EST,{c:'Plumbing parts'});
+    var ov=f.parts;
+    add('oven','appl','Built-in oven',ov.oven,'each',149,SF,{opt:'appl'});
+    add('micro','appl','Built-in microwave',ov.micro,'each',180,'Guess',{opt:'appl',guess:true});
+    add('grill','appl','Built-in grill',ov.grill,'each',200,'Guess',{opt:'appl',guess:true});
+    add('hob','appl','Hob',has.hob||0,'each',149.99,SF+', 60 cm induction',{opt:'appl'});
+    add('hood','appl','Chimney hood',has.hood||0,'each',72.99,SF,{opt:'appl'});
+    add('dish','appl','Integrated dishwasher',has.dish||0,'each',229.99,SF,{opt:'appl'});
+    add('duct','appl','Hood ducting and wall vent',has.hood||0,'each',40,EST,{c:''});
+    add('wash','appl','Washing machine',has.wash||0,'each',280,'Guess',{opt:'white',guess:true});
+    add('fridge','appl','Fridge freezer',has.fridge||0,'each',330,'Guess',{opt:'white',guess:true});
+    var fl=Math.max(0,f.W*f.D/1e6-foot);
+    add('lvt','floor','Click vinyl floor, with 10% waste',Math.ceil(fl*1.1),'m²',25,EST,{opt:'floor'});
+    add('prep','floor','Floor preparation',Math.round(fl*10)/10,'m²',10,EST,{opt:'floor'});
+    add('trim','floor','Threshold strips and beading',1,'lot',35,EST,{opt:'floor'});
+    add('paint','floor','Paint and decorating materials',1,'lot',70,EST,{opt:'decor'});
+    if(n)add('deliv','ex','Delivery',1,'lot',80,EST);
+    add('skip','ex','Skip hire',1,'each',260,EST,{opt:'strip'});
+    add('elec','ex','Electrician: oven, hob and hood supplies',1,'job',250,EST,{opt:'elec'});
+    add('gas','ex','Gas Safe engineer: move supply, connect and test',1,'job',300,EST,{opt:'gas'});
+    add('sock','ex','Electrician: move or add sockets',2,'each',150,EST,{opt:'sock'});
+    add('light','ex','Electrician: new ceiling lights',1,'job',400,EST,{opt:'light'});
+    add('plast','ex','Plasterer: skim walls',1,'job',300,EST,{opt:'plast'});
+    lab('strip','Strip out the old kitchen',12,'strip');
+    lab('units','Fit units, panels, plinths and handles',hF);
+    lab('work','Cut, join and fit worktops',w.pieces+2*w.corner+w.straight+w.cuts);
+    lab('up','Fit upstands and splashback',w.pieces||has.hob?w.upM*0.2+(has.hob?0.5:0):0,'upstand');
+    lab('plumb','Sink, appliances and plumbing',3*(has.sink||0)+(has.hob||0)+1.5*(has.hood||0)+(has.dish||0)+0.75*(has.wash||0)+0.5*(has.fridge||0)+ov.oven+ov.micro+ov.grill);
+    lab('floor','Floor preparation and fitting',fl*1.5,'floor');
+    lab('decor','Making good and decorating',12,'decor');
+    var cook=ov.oven||has.hob||has.hood;
+    if(has.hob&&!ov.oven)notes.push('There is a hob but no oven in this design. If you are supplying one, add it with Add material.');
+    if(has.hob)notes.push('The hob is priced as electric. If it is gas, change its price and tick the Gas Safe engineer.');
+    if(w.pieces)notes.push('Worktops are priced as laminate. For solid wood or stone, put your supplier\'s price on the worktop line.');
+    if(f.gloss)notes.push('Unit prices are for matt doors. This design has gloss doors, which often cost more.');
+    if(has.table)notes.push('The table is not priced.');
+    return {L:m.L,notes:notes.concat(w.warn),hasWork:n>0||w.pieces>0,
+      opts:[['strip','Strip out the old kitchen, with a skip',true,'stripping out the old kitchen'],
+        ['appl','Built-in appliances supplied by you',true,'built-in appliances',ov.oven+ov.micro+ov.grill+(has.hob||0)+(has.hood||0)+(has.dish||0)>0],
+        ['white','Washing machine and fridge freezer supplied by you',false,'washing machine or fridge freezer',!!(has.wash||has.fridge)],
+        ['upstand','Upstands'+(has.hob?' and hob splashback':''),true,'upstands or splashback',!!(w.pieces||has.hob)],
+        ['elec','Electrician for cooking appliances',!!cook,'electrical work for cooking appliances'],
+        ['gas','Gas Safe engineer',false,'gas work'],['sock','Move or add sockets',false,'moving or adding sockets'],['light','New ceiling lights',false,'new lights'],
+        ['plast','Plastering',false,'plastering'],['floor','New floor',false,'flooring'],['decor','Decorating',false,'decorating']]};
+  }
+
+  // ----- bathroom -----
+  function takeBath(f){
+    var m=maker(),add=m.add,lab=m.lab,has={},hF=0,notes=[],G={guess:true};
+    f.items.forEach(function(it){
+      var t=it.type;has[t]=(has[t]||0)+1;hF+=f.HRS[t]||0;
+      if(t==='vanity')m.wide('vanity','suite','Vanity unit with basin',W_VAN,it.w,1,TS,true);
+    });
+    function c(t){return has[t]||0}
+    add('bath','suite','Bath',c('bath'),'each',225.49,TS+', 1700 x 750 mm');
+    add('bathkit','suite','Bath panel, legs and waste',c('bath'),'each',60,'Guess',G);
+    add('freebath','suite','Freestanding bath',c('freebath'),'each',500,'Guess',G);
+    add('encl','suite','Shower enclosure',c('shower'),'each',239.49,TS+', 900 mm quadrant');
+    add('tray','suite','Shower tray',c('shower'),'each',141.49,TS+', 900 x 900 mm');
+    add('screen','suite','Walk-in shower screen',c('walkin'),'each',170.49,TS+', 900 mm');
+    add('tray2','suite','Walk-in shower tray',c('walkin'),'each',163.99,TS+', 1200 x 900 mm');
+    add('valve','suite','Shower valve and head',c('shower')+c('walkin'),'each',150,'Guess, low end of the Screwfix guide',G);
+    add('wc','suite','Toilet with seat',c('wc'),'each',121.49,TS);
+    add('wwc','suite','Wall hung toilet with frame and seat',c('wwc'),'each',586.99,TS+', Ideal Standard');
+    add('basin','suite','Basin and pedestal',c('basin'),'each',87.99,TS);
+    add('btap','suite','Basin tap and waste',c('basin')+c('vanity'),'each',45,'Guess',G);
+    add('batap','suite','Bath tap',c('bath')+c('freebath'),'each',70,'Guess',G);
+    add('tallu','suite','Tall storage unit',c('tall'),'each',196.49,TS+', 300 mm');
+    add('mirror','suite','Mirror',c('mirror'),'each',60,'Guess',G);
+    add('mircab','suite','Mirror cabinet',c('mircab'),'each',120,'Guess',G);
+    add('wash','suite','Washing machine',c('wash'),'each',280,'Guess',{opt:'white',guess:true});
+    add('towel','plumb','Heated towel rail',c('towel'),'each',59.99,TS+', chrome 1600 x 500 mm');
+    add('rad','plumb','Radiator',c('rad'),'each',90,'Guess',G);
+    add('rvalve','plumb','Radiator valves, pair',c('towel')+c('rad'),'each',20,'Guess',G);
+    add('pipe','plumb','Pipework, fittings and waste',1,'lot',150,'Guess',G);
+    add('sil','plumb','Silicone and sealant',1,'lot',25,'Guess',G);
+    add('ftile','tile','Floor tiles, with 10% waste',Math.ceil(f.floor*1.1),'m²',25,'Guess. Screwfix guide says £15 to £50',{opt:'ftile',guess:true});
+    add('wtile','tile','Wall tiles, with 10% waste',Math.ceil(f.wall*1.1),'m²',20,'Guess. Screwfix guide says £15 to £50',{opt:'wtile',guess:true});
+    add('fadh','tile','Floor tile adhesive and grout',Math.ceil(f.floor),'m²',8,'Guess',{opt:'ftile',guess:true});
+    add('wadh','tile','Wall tile adhesive and grout',Math.ceil(f.wall),'m²',8,'Guess',{opt:'wtile',guess:true});
+    add('board','tile','Backer boards and fixings',1,'lot',100,'Guess',G);
+    add('paint','tile','Paint and decorating materials',1,'lot',70,EST,{opt:'decor'});
+    add('deliv','ex','Delivery',1,'lot',80,'Guess, same as your kitchen estimate',G);
+    add('skip','ex','Skip hire',1,'each',260,EST,{opt:'strip'});
+    add('elec','ex','Electrician: fan, lights or shower supply',1,'job',250,'Guess, same as your kitchen estimate',{opt:'elec',guess:true});
+    add('plast','ex','Plasterer: skim walls or ceiling',1,'job',300,EST,{opt:'plast'});
+    lab('strip','Strip out the old bathroom',6,'strip');
+    lab('fit','Fit the bathroom suite and heating',hF);
+    lab('ftile','Tile the floor',f.floor*1.5,'ftile');
+    lab('wtile','Tile the walls',f.wall*2,'wtile');
+    lab('fin','Finish and seal',3);
+    lab('decor','Decorating',8,'decor');
+    if(c('towel')||c('rad'))notes.push('Heating is priced as central heating. Electric towel rails cost more and need an electrician.');
+    if(f.tiled)notes.push('Wall tiling covers every wall to the ceiling. If only part is tiled, change the m² and the hours.');
+    return {L:m.L,notes:notes,hasWork:f.items.length>0,
+      opts:[['strip','Strip out the old bathroom, with a skip',true,'stripping out the old bathroom'],['ftile','Floor tiling',true,'floor tiling'],['wtile','Wall tiling',f.tiled,'wall tiling',f.wall>0],
+        ['white','Washing machine supplied by you',false,'washing machine',!!has.wash],['elec','Electrician',false,'electrical work'],['plast','Plastering',false,'plastering'],['decor','Decorating',!f.tiled,'decorating']]};
+  }
+  var GROUPS={
+    kitchen:[['units','Units, panels and handles','Kitchen units, panels, plinths and handles'],['work','Worktops','Worktops and finishing'],['appl','Sink, plumbing and appliances',''],['floor','Floor and decorating materials','Floor and decorating materials']],
+    bathroom:[['suite','Bathroom suite and furniture','Bathroom suite and furniture'],['tile','Tiling and walls','Tiling and wall materials'],['plumb','Plumbing and heating','Plumbing and heating materials']]
+  };
+  function groups(kind){return GROUPS[kind].concat([['mat','Other materials','Other materials'],['ex','Trades and other costs',''],['lab','Your labour','Labour to '+(kind==='kitchen'?'fit your new kitchen':'fit your new bathroom')]])}
+  function take(api){var f=api.raw();return api.kind==='kitchen'?takeKit(f):takeBath(f)}
+
+  // ----- the sums -----
+  function rates(){return window.MPS.getRates()}
+  function book(){return S.get('qt_book')||{id:'qt_book',p:{}}}
+  function optOn(rc,t,k){if(rc.opt[k]!==undefined)return !!rc.opt[k];var o=t.opts.filter(function(x){return x[0]===k})[0];return !o||o[2]}
+  function calc(rc,t){
+    var bk=book().p,S0=rates(),rate=num(S0.rate),mark=num(S0.mark),cont=num(S0.cont),step=num(S0.round),mat=0,ex=0,hrs=0,by={},guess=0,shop=0;
+    var lines=t.L.filter(function(l){return !l.opt||optOn(rc,t,l.opt)}).map(function(l){
+      var o=rc.q[l.key],x={key:l.key,c:l.c,g:l.g,n:l.n,u:l.u,src:l.src,auto:l.q,q:o?num(o.v):l.q,stale:!!o&&Math.abs(o.a-l.q)>0.004};
+      if(l.g==='lab')x.p=rate;
+      else if(rc.p[l.key]!==undefined){x.p=num(rc.p[l.key]);x.k='mine'}
+      else if(bk[l.key]!==undefined){x.p=num(bk[l.key]);x.k='mine'}
+      else{x.p=l.p;x.k=l.guess?'guess':'shop'}
+      return x;
+    }).concat(rc.x.map(function(c){return {key:c.id,g:c.g,n:c.d||'New line',u:c.g==='lab'?'h':'each',q:num(c.q),p:c.g==='lab'?rate:num(c.p),k:'mine',own:c}}));
+    lines.forEach(function(x){
+      x.t=r2(x.q*x.p);by[x.g]=(by[x.g]||0)+x.t;
+      if(x.g==='lab')hrs+=x.q;else if(x.g==='ex')ex+=x.t;else mat+=x.t;
+      if(x.q>0&&x.k==='guess')guess++;if(x.q>0&&x.k==='shop')shop++;
+    });
+    var lab=hrs*rate,mS=mat*(1+mark/100),eS=ex*(1+(S0.markEx?mark:0)/100),sub=lab+mS+eS,ct=sub*cont/100,net=sub+ct,price=r2(step>0?Math.ceil(net/step-1e-9)*step:net),vat=rc.vat?r2(price*0.2):0;
+    return {lines:lines,by:by,mat:mat,ex:ex,hrs:hrs,lab:lab,mS:mS,eS:eS,sub:sub,cont:ct,round:price-net,price:price,vat:vat,total:r2(price+vat),keep:price-mat-ex,guess:guess,shop:shop,rate:rate,mark:mark,contP:cont,markEx:!!S0.markEx,hpd:num(S0.hpd)||8};
+  }
+  // the price as the customer sees it: markup, contingency and rounding are spread over the parts
+  function parts(kind,c){
+    var out=[],sum=0,f=c.sub>0?c.price/c.sub:0,names=function(g){return c.lines.filter(function(x){return x.g===g&&x.q>0}).map(function(x){return x.c!==undefined?x.c:x.n.split(':')[0]}).filter(function(x,i,a){return x&&a.indexOf(x)===i}).map(function(x,i){return i?x.charAt(0).toLowerCase()+x.slice(1):x}).join(', ')};
+    groups(kind).forEach(function(g){
+      var v=g[0]==='lab'?c.lab:(c.by[g[0]]||0)*(1+(g[0]==='ex'?(c.markEx?c.mark:0):c.mark)/100);if(!(v>0.004))return;
+      var d=g[2]||names(g[0]);
+      out.push({d:d,t:g[0]==='lab'?'labour':'materials',q:1,p:r2(v*f)});sum+=r2(v*f);
+    });
+    if(out.length){var big=out.reduce(function(a,b){return b.p>a.p?b:a});big.p=r2(big.p+c.price-sum)}
+    return out;
+  }
+  function leftOut(rc,t){return t.opts.filter(function(o){return o[4]!==false&&!optOn(rc,t,o[0])}).map(function(o){return o[3]})}
+
+  // ----- screen -----
+  function mount(){
+    if(R)return;
+    var h=document.createElement('div');h.id='quoHost';R=h.attachShadow({mode:'open'});
+    R.appendChild(document.getElementById('tpl-quo').content.cloneNode(true));document.body.appendChild(h);
+    $=function(s){return R.querySelector(s)};
+    $('#close').addEventListener('click',close);
+    R.addEventListener('click',onClick);R.addEventListener('input',onInput);R.addEventListener('change',onChange);
+    $('#toProp').addEventListener('click',toProp);$('#toDoc').addEventListener('click',toDoc);$('#toJob').addEventListener('click',toJob);
+    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush()});
+    window.addEventListener('pagehide',flush);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#sheet').hidden){e.stopPropagation();close()}});
+  }
+  function flush(){if(saveT){clearTimeout(saveT);saveT=0;S.put(rec)}}
+  function keep(){clearTimeout(saveT);saveT=setTimeout(function(){saveT=0;S.put(rec)},500)}
+  function close(){flush();edit='';$('#sheet').hidden=true}
+  function say(t){$('#msg').textContent=t;disarm()}
+  function disarm(){arm=false;$('#toDoc').textContent='Make a quote document'}
+  function blank(id,kind){return {id:'qt_'+id,designId:id,kind:kind,opt:{},q:{},p:{},x:[],vat:false,split:true}}
+  function open(api){
+    mount();flush();A=api;edit='';
+    var ok=api.ready(),id=ok?api.id():'';
+    if(ok)T=take(api);
+    $('#sheet').hidden=false;$('#sheet').scrollTop=0;say('');
+    ['section','details','#groups','.foot'].forEach(function(s){R.querySelectorAll('.sheet-in '+s).forEach(function(e){e.hidden=!ok||!T.hasWork})});
+    R.querySelectorAll('[data-add]').forEach(function(b){b.hidden=!ok||!T.hasWork});
+    if(!ok||!T.hasWork){$('#which').textContent='Add some '+(api.kind==='kitchen'?'units':'fittings')+' to the plan first. The price is worked out from them.';$('#top').innerHTML='';return}
+    rec=S.get('qt_'+id)||blank(id,api.kind);
+    var f=api.facts();$('#which').textContent=(f.name||'Untitled '+api.kind)+', '+f.W+' x '+f.D+' mm';
+    var s=rates();['rate','hpd','mark','cont','round'].forEach(function(k){$('#'+k).value=s[k]});
+    $('#rates').open=false;draw();
+  }
+  function qty(x){return x.u==='h'?r2(x.q)+' hours at '+U.gbp.format(x.p):r2(x.q)+(x.u==='each'||x.u==='lot'||x.u==='job'?'':' '+x.u)+' x '+U.gbp.format(x.p)}
+  function tag(x){return x.g==='lab'?'':x.k==='guess'?'<span class="tag amber">Guess</span>':x.k==='mine'?'<span class="tag green">Your price</span>':''}
+  function sub(x){return esc(qty(x))+(x.k==='shop'||x.k==='guess'?(x.src&&x.src!=='Guess'?'. '+esc(x.src.replace(/^Guess(, |\. )/,'').replace(/^./,function(q){return q.toUpperCase()})):''):'')}
+  function editor(x){
+    var o=x.own,h='<div class="ed" data-key="'+esc(x.key)+'">',lab=x.g==='lab';
+    if(o)h+='<label class="f"><span>Description</span><input id="eD" autocomplete="off" value="'+esc(o.d)+'"></label>';
+    h+='<div class="row2"><label class="f"><span>'+(lab?'Hours':'How many'+(x.u==='m²'||x.u==='m'?' ('+x.u+')':''))+'</span><input id="eQ" inputmode="decimal" autocomplete="off" value="'+esc(o?o.q:r2(x.q))+'"></label>'+
+      (lab?'<div></div>':'<label class="f"><span>What you pay for each (£)</span><input id="eP" inputmode="decimal" autocomplete="off" value="'+esc(o?o.p:x.p)+'"></label>')+'</div>';
+    if(!o&&!lab)h+='<label class="check"><input type="checkbox" id="eAll" checked><span>Use this price on all my quotes from now on</span></label>';
+    if(x.stale)h+='<p class="hint" style="margin-bottom:8px">You set this by hand. The design now gives '+x.auto+'.</p>';
+    return h+'<div class="btns"><button type="button" class="btn primary small" data-e="done">Done</button>'+(o?'<button type="button" class="btn danger small" data-e="del">Remove</button>':'<button type="button" class="btn ghost small" data-e="zero">Leave out</button><button type="button" class="btn ghost small" data-e="reset">Put back to automatic</button>')+'</div></div>';
+  }
+  function draw(){
+    var c=calc(rec,T),y=$('#sheet').scrollTop;
+    $('#opts').innerHTML=T.opts.filter(function(o){return o[4]!==false}).map(function(o){
+      return '<label class="check"><input type="checkbox" data-opt="'+o[0]+'"'+(optOn(rec,T,o[0])?' checked':'')+'><span>'+esc(o[1])+'</span></label>';
+    }).join('');
+    $('#groups').innerHTML=groups(A.kind).map(function(g){
+      var L=c.lines.filter(function(x){return x.g===g[0]});if(!L.length)return '';
+      return '<section class="panel"><div class="gh"><h2>'+esc(g[1])+'</h2><b data-g="'+g[0]+'"></b></div>'+L.map(function(x){
+        return '<button type="button" class="ln'+(x.q>0?'':' zero')+'" data-ln="'+esc(x.key)+'" aria-expanded="'+(edit===x.key)+'"><span class="t"><span data-n>'+esc(x.n)+'</span><small data-s></small></span><span class="a"></span></button>'+(edit===x.key?editor(x):'');
+      }).join('')+'</section>';
+    }).join('');
+    $('#vat').checked=!!rec.vat;$('#split').checked=rec.split!==false;
+    totals(c);$('#sheet').scrollTop=y;
+  }
+  function totals(c){
+    c=c||calc(rec,T);
+    c.lines.forEach(function(x){
+      var b=null;R.querySelectorAll('[data-ln]').forEach(function(e){if(e.dataset.ln===x.key)b=e});if(!b)return;
+      b.classList.toggle('zero',!(x.q>0));b.querySelector('[data-n]').textContent=x.n;
+      b.querySelector('[data-s]').innerHTML=tag(x)+(x.stale?'<span class="tag amber">Design now gives '+x.auto+'</span>':'')+(x.q>0?sub(x):'Left out');
+      b.querySelector('.a').textContent=U.gbp.format(x.t);
+    });
+    R.querySelectorAll('[data-g]').forEach(function(b){b.textContent=U.gbp.format(c.by[b.dataset.g]||0)});
+    function row(l,v,s,k){return '<div class="row'+(k?' tot':'')+'"><span>'+esc(l)+(s?'<small>'+esc(s)+'</small>':'')+'</span><b>'+U.gbp.format(v)+'</b></div>'}
+    $('#sums').innerHTML=row('Materials',c.mS,'You pay '+U.gbp.format(c.mat)+', plus '+c.mark+'% markup')+
+      (c.ex?row('Trades and other costs',c.eS,c.markEx?'You pay '+U.gbp.format(c.ex)+', plus markup':'At cost'):'')+
+      row('Your labour',c.lab,r2(c.hrs)+' hours, about '+Math.round(c.hrs/c.hpd*2)/2+' days, at '+U.gbp.format(c.rate)+' an hour')+
+      (c.cont?row('Contingency ('+c.contP+'%)',c.cont):'')+(c.round>0.004?row('Rounding up',c.round):'')+
+      row(rec.vat?'Price before VAT':'Price',c.price,'',1)+(rec.vat?row('VAT at 20%',c.vat)+row('Price with VAT',c.total,'',1):'')+
+      '<p class="hint" style="margin-top:8px">You keep about '+U.gbp.format(c.keep)+' before tax'+(c.hrs?', or '+U.gbp.format(c.keep/c.hrs)+' an hour':'')+'.</p>';
+    $('#ratesSum').textContent=U.gbp.format(c.rate)+' an hour, '+c.mark+'% markup, '+c.contP+'% contingency';
+    $('#barLbl').textContent=rec.vat?'Price with VAT':'Price';$('#barVal').textContent=U.gbp.format(c.total);
+    var w=[];
+    if(c.guess)w.push('<b>'+c.guess+(c.guess===1?' price is a guess':' prices are guesses')+'.</b> Tap the lines marked Guess and put in what you pay before you send this.');
+    if(c.shop)w.push(c.shop+(c.shop===1?' price is':' prices are')+' from shop websites or your November kitchen estimate. Tap any line to use your own supplier\'s price.');
+    if(rec.sent&&Math.abs(rec.sent.total-c.total)>0.004)w.push('<b>The price has changed.</b> You last used '+U.gbp.format(rec.sent.total)+' ('+esc(rec.sent.to)+', '+esc(U.dTxt(rec.sent.on))+').');
+    T.notes.forEach(function(n){w.push(esc(n))});
+    $('#top').innerHTML=w.length?'<div class="warnbox">'+w.map(function(x){return '<p>'+x+'</p>'}).join('')+'</div>':'';
+  }
+  function own(k){return rec.x.filter(function(x){return x.id===k})[0]}
+  function base(k){return T.L.filter(function(l){return l.key===k})[0]}
+  function setBook(k,v){var b=JSON.parse(JSON.stringify(book()));if(v===undefined){if(b.p[k]===undefined)return;delete b.p[k]}else b.p[k]=v;S.put(b)}
+  function onClick(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.ln){edit=edit===b.dataset.ln?'':b.dataset.ln;eWas={k:edit,v:book().p[edit]};draw();return}
+    if(b.dataset.add){var x={id:U.uid('x'),g:b.dataset.add,d:'',q:'1',p:''};rec.x.push(x);edit=x.id;keep();draw();var i=$('#eD');if(i)i.focus();return}
+    if(b.dataset.e){
+      var k=edit,a=b.dataset.e;
+      if(a==='del')rec.x=rec.x.filter(function(x){return x.id!==k});
+      if(a==='zero')rec.q[k]={v:0,a:base(k).q};
+      if(a==='reset'){delete rec.q[k];delete rec.p[k];setBook(k)}
+      edit='';keep();draw();
+    }
+  }
+  function onInput(e){
+    var t=e.target,k=edit;say('');
+    if(['rate','hpd','mark','cont'].indexOf(t.id)>=0){var o={};o[t.id]=t.value;window.MPS.setRates(o);totals();return}
+    if(t.id==='eD'){own(k).d=t.value;keep();totals()}
+    if(t.id==='eQ'){if(own(k))own(k).q=t.value;else if(Math.abs(num(t.value)-base(k).q)<0.004)delete rec.q[k];else rec.q[k]={v:num(t.value),a:base(k).q};keep();totals()}
+    if(t.id==='eP')price(k,t.value);
+  }
+  function price(k,v){
+    if(own(k)){own(k).p=v;keep();totals();return}
+    if(String(v).trim()===''){delete rec.p[k];keep();totals();return}
+    if($('#eAll').checked){delete rec.p[k];setBook(k,num(v))}else rec.p[k]=num(v);
+    keep();totals();
+  }
+  function onChange(e){
+    var t=e.target;
+    if(t.dataset.opt){rec.opt[t.dataset.opt]=t.checked;keep();draw();say('')}
+    if(t.id==='round'){window.MPS.setRates({round:t.value});totals();say('')}
+    if(t.id==='vat'){rec.vat=t.checked;keep();totals();say('')}
+    if(t.id==='split'){rec.split=t.checked;keep()}
+    if(t.id==='eAll'&&!t.checked){
+      // this quote only: the saved price goes back to what it was when the line was opened
+      var v=$('#eP').value;if(eWas.k===edit)setBook(edit,eWas.v);if(String(v).trim()!==''&&num(v)!==(eWas.v===undefined?base(edit).p:num(eWas.v)))rec.p[edit]=num(v);keep();totals();
+    }else if(t.id==='eAll')price(edit,$('#eP').value);
+  }
+  var eWas={k:'',v:undefined};
+
+  // ----- using the price -----
+  function sent(to,c){rec.sent={total:c.total,on:U.today(),to:to};clearTimeout(saveT);saveT=0;S.put(rec)}
+  function good(c){if(c.total>0)return true;say('There is no price to use yet.');return false}
+  function toProp(){
+    var c=calc(rec,T);if(!good(c))return;
+    sent('proposal',c);var api=A;close();
+    window.MPS.proposal.open(api,null,{price:c.total.toFixed(2),priceNote:'supply and fit'+(rec.vat?', including VAT':'')});
+  }
+  function toDoc(){
+    var c=calc(rec,T);if(!good(c))return;
+    if(rec.doc&&!arm){arm=true;$('#toDoc').textContent='Make another one';$('#msg').textContent='You already made a quote document for this design. Tap again to make a new one.';return}
+    var w=window.MPS.proposal.who(A),out=leftOut(rec,T),one='Supply and fit new '+A.kind;
+    var items=rec.split!==false?parts(A.kind,c):[{d:one,t:'supplyfit',q:1,p:c.price}];
+    rec.doc=true;sent('quote document',c);close();window.MPS.proposal.close();
+    window.MPS.makeDoc('quote',{name:w.name,addr:w.addr,custId:w.custId,items:items.map(function(i){return {d:i.d,t:i.t,q:i.q,p:i.p.toFixed(2)}}),vat:!!rec.vat,more:out.length?'Not included: '+out.join(', ')+'.':''});
+    window.MPS.go('inv');
+  }
+  function toJob(){
+    var c=calc(rec,T),M=window.MPS.job;if(!good(c)||!M)return;
+    var w=window.MPS.proposal.who(A),out=leftOut(rec,T),cu=U.cust(w.custId)||{},id=rec.jobId;
+    if(id&&M.has(id))M.update(id,{price:c.total});
+    else{
+      id=M.add({name:w.name||A.facts().name||'New '+A.kind,title:'Supply and fit new '+A.kind,price:c.total,notes:'Automatic quote, '+U.dTxt(U.today())+'. About '+Math.round(c.hrs)+' hours.'+(out.length?'\nNot included: '+out.join(', ')+'.':'')});
+      M.update(id,{phone:cu.phone||'',email:cu.email||'',addr:w.addr||cu.addr||''});if(w.custId)M.link(id,w.custId);
+      rec.jobId=id;
+    }
+    sent('Jobs',c);close();window.MPS.proposal.close();window.MPS.go('jobs');M.open(id);
+  }
+  return {open:open,forget:function(id){S.del('qt_'+id)},
+    total:function(api){try{if(!api.ready())return 0;var t=take(api);return calc(S.get('qt_'+api.id())||blank('x',api.kind),t).total}catch(e){return 0}},
+    _test:function(api,rc){var t=take(api),r=rc||blank('x',api.kind),c=calc(r,t);return {t:t,c:c,parts:parts(api.kind,c),out:leftOut(r,t)}}};
+})();
 
 var TABIDS=['home','jobs','cal','cust','pay','media','pr','calc','shop','inv','exp','rep','cert','grow','meas','kit','bath'],HOSTS={},ROOTS={};
 function showTab(id){

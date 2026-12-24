@@ -1,11 +1,16 @@
 // Service worker: lets the app open instantly and work without a signal.
 // Your data is stored on the phone, not here. This file only stores the app's own files.
-const CACHE = 'mahmood-app-v4';
+const CACHE = 'mahmood-app-v5';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './lib/three.module.min.js', './lib/three-mesh-bvh.module.js', './lib/three-gpu-pathtracer.module.js', './lib/Pass.js'];
+const PDF_TOOL = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)
+    // The PDF tool comes from another site. Keep a copy so PDFs can be made without a signal,
+    // but do not hold up the update if that site cannot be reached.
+    .then(() => fetch(PDF_TOOL, { mode: 'no-cors' }).then((res) => c.put(PDF_TOOL, res)).catch(() => {}))
+  ).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
