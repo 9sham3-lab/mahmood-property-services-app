@@ -1,6 +1,6 @@
 // Service worker: lets the app open instantly and work without a signal.
 // Your data is stored on the phone, not here. This file only stores the app's own files.
-const CACHE = 'mahmood-app-v2';
+const CACHE = 'mahmood-app-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
