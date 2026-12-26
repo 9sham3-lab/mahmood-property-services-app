@@ -66,6 +66,7 @@ Your current information is in the Claude version. It has been saved into `Mahmo
 ## Things that work better as an installed app
 
 - **Save as PDF** saves the invoice to your downloads, and **Share PDF** sends it straight to WhatsApp or email.
+- **Photos > Post this** copies your caption and opens the phone's share menu, so a video or photo can go to Facebook, Instagram or another app.
 - **Expenses** can take a receipt photo with the camera (allow the camera when asked).
 - **Backups** and the **CSV** export save as normal downloads.
 
