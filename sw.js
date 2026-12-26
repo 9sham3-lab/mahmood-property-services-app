@@ -1,6 +1,6 @@
 // Service worker: lets the app open instantly and work without a signal.
 // Your data is stored on the phone, not here. This file only stores the app's own files.
-const CACHE = 'mahmood-app-v5';
+const CACHE = 'mahmood-app-v6';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './lib/three.module.min.js', './lib/three-mesh-bvh.module.js', './lib/three-gpu-pathtracer.module.js', './lib/Pass.js'];
 const PDF_TOOL = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';

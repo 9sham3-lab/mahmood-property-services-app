@@ -1631,7 +1631,7 @@ details.panel[open]>summary{margin-bottom:8px}
     <p class="hint" id="saving" role="status"></p>
     <div class="chips" id="chips"></div>
     <div class="btns" style="margin-bottom:10px">
-      <button type="button" class="btn ghost small" id="selMode">Select photos for a post</button>
+      <button type="button" class="btn ghost small" id="selMode">Select photos or videos for a post</button>
     </div>
     <div class="grid" id="grid"></div>
     <p class="hint" id="usage"></p>
@@ -1661,6 +1661,7 @@ details.panel[open]>summary{margin-bottom:8px}
     <label class="f"><span>Note (what you did, materials, anything to mention)</span><textarea id="vNote"></textarea></label>
     <div class="btns">
       <button type="button" class="btn primary small" id="vSave">Save</button>
+      <button type="button" class="btn primary small" id="vPost">Post this</button>
       <button type="button" class="btn ghost small" id="vUse">Use in a post</button>
       <button type="button" class="btn ghost small" id="vClose">Close</button>
       <button type="button" class="btn danger small" id="vDel">Delete</button>
@@ -1700,14 +1701,23 @@ details.panel[open]>summary{margin-bottom:8px}
       </div>
       <p class="msg" id="pMsg" role="status"></p>
     </details>
-    <h2 style="margin-top:20px">Quick caption</h2>
-    <p class="hint" style="margin:0 0 8px">A simple caption written by the app, ready to use right now. Claude's version will usually be better.</p>
-    <textarea class="out" id="pOut"></textarea>
+    <h2 style="margin-top:20px">Your caption</h2>
+    <p class="hint" style="margin:0 0 8px">This is what gets copied when you tap Post it. Change anything you like. <b>Write it for me</b> above fills this in too.</p>
+    <textarea class="out" id="pOut" aria-label="Your caption"></textarea>
     <div class="btns" style="margin-top:8px">
       <button type="button" class="btn ghost small" id="pMake">Write quick caption</button>
       <button type="button" class="btn ghost small" id="pCopyCap">Copy caption</button>
-      <button type="button" class="btn ghost small" id="pClose">Close</button>
     </div>
+    <h2 style="margin-top:20px">Post it</h2>
+    <ol class="steps">
+      <li>Tap <b>Post it</b>. The caption is copied and your phone's share menu opens.</li>
+      <li>Choose Facebook, Instagram or another app.</li>
+      <li>In that app, press and hold the caption box and tap <b>Paste</b>, then post.</li>
+    </ol>
+    <button type="button" class="btn primary" id="pGo" style="width:100%">Post it</button>
+    <p class="msg" id="pGoMsg" role="status"></p>
+    <div class="btns" id="pSaveBox" style="margin-top:8px" hidden></div>
+    <div class="btns" style="margin-top:14px"><button type="button" class="btn ghost small" id="pClose">Close</button></div>
   </div>
 </div>
 </div></template>
@@ -10478,7 +10488,7 @@ function render(){
   }).join(''):'<p class="empty" style="grid-column:1 / -1">'+(meta.length?'Nothing here yet.':'No photos or videos yet. Tap Take photo or Record video to start.')+'</p>';
   var n=Object.keys(sel).length;
   $('#bar').hidden=!(selMode&&n>0);$('#barTxt').textContent=n+(n===1?' selected':' selected');
-  $('#selMode').textContent=selMode?'Done selecting':'Select photos for a post';
+  $('#selMode').textContent=selMode?'Done selecting':'Select photos or videos for a post';
   var total=0;meta.forEach(function(m){total+=m.size||0});
   var u='Using '+fmtSize(total)+' on this phone for '+meta.length+(meta.length===1?' item':' items')+'. Delete items once you have posted them to save space.';
   $('#usage').textContent=meta.length?u:'';
@@ -10520,6 +10530,7 @@ function saveCur(){if(!cur)return;cur.note=$('#vNote').value.trim();cur.jobId=$(
 $('#vSave').addEventListener('click',function(){saveCur();closeViewer()});
 $('#vClose').addEventListener('click',closeViewer);
 $('#vUse').addEventListener('click',function(){if(!cur)return;saveCur();sel[cur.id]=true;selMode=true;closeViewer();render()});
+$('#vPost').addEventListener('click',function(){if(!cur)return;saveCur();sel={};sel[cur.id]=true;closeViewer();render();openPost()});
 $('#vDel').addEventListener('click',async function(){
   if(!cur)return;
   if($('#vDel').textContent!=='Tap again to delete'){$('#vDel').textContent='Tap again to delete';return}
@@ -10548,6 +10559,7 @@ function openPost(){
   $('#pExtra').value=notes;
   $('#pOk').checked=false;$('#pMsg').textContent='';$('#pAIMsg').textContent='';$('#pAIBox').hidden=true;$('#pAI').value='';$('#pOut').value='';
   $('#post').hidden=false;$('#post').scrollTop=0;
+  getReady(list);
 }
 $('#pJob').addEventListener('change',function(){
   var j=jobs().filter(function(x){return x.id===$('#pJob').value})[0];
@@ -10629,9 +10641,71 @@ function quickCaption(){
 $('#pMake').addEventListener('click',function(){$('#pOut').value=quickCaption()});
 $('#pCopyCap').addEventListener('click',async function(){
   if(!$('#pOut').value)$('#pOut').value=quickCaption();
-  pSay((await copyText($('#pOut').value))?'Caption copied.':'Could not copy. Press and hold the text to copy it.');
+  goSay((await copyText($('#pOut').value))?'Caption copied.':'Could not copy. Press and hold the text to copy it.');
 });
-$('#pClose').addEventListener('click',function(){$('#post').hidden=true});
+$('#pClose').addEventListener('click',function(){$('#post').hidden=true;ready=null;readyRun++;clearSaves()});
+
+// ---------- posting through the phone's own share menu ----------
+// Phones only open the share menu straight after a tap, so the files are loaded when this screen opens, not when Post it is tapped.
+var ready=null,readyRun=0,saveUrls=[];
+var EXT={'video/mp4':'mp4','video/quicktime':'mov','video/webm':'webm','video/3gpp':'3gp','image/jpeg':'jpg'};
+function goSay(t,bad){var m=$('#pGoMsg');m.textContent=t;m.style.color=bad?'var(--danger)':''}
+function clearSaves(){saveUrls.forEach(function(u){URL.revokeObjectURL(u)});saveUrls=[];$('#pSaveBox').innerHTML='';$('#pSaveBox').hidden=true}
+async function getReady(list){
+  var mine=++readyRun,files=[],b=$('#pGo');
+  ready=null;clearSaves();goSay('');b.disabled=true;b.textContent='Getting ready...';
+  try{
+    for(var i=0;i<list.length;i++){
+      var rec=await getRec(list[i].id),type=(rec.blob.type||list[i].mime||'').split(';')[0];
+      files.push(new File([rec.blob],'mahmood-'+(i+1)+'.'+(EXT[type]||(list[i].type==='video'?'mp4':'jpg')),{type:type}));
+    }
+  }catch(e){files=null}
+  if(mine!==readyRun)return;
+  ready=files;b.textContent='Post it';b.disabled=!files;
+  if(!files)goSay('One of these is not stored on this phone any more. Close this screen and choose again.',true);
+}
+// Copies there and then, before the share menu takes over the screen.
+function copyNow(){
+  var t=$('#pOut'),ok=false;
+  t.readOnly=true;t.focus({preventScroll:true});t.setSelectionRange(0,t.value.length);
+  try{ok=document.execCommand('copy')}catch(e){}
+  t.blur();t.readOnly=false;
+  if(!ok&&navigator.clipboard)navigator.clipboard.writeText(t.value).catch(function(){});
+}
+function offerSaves(){
+  clearSaves();
+  ready.forEach(function(f,i){
+    var u=URL.createObjectURL(f),a=document.createElement('a');saveUrls.push(u);
+    a.href=u;a.download=f.name;a.className='btn ghost small';a.style.textDecoration='none';a.textContent=ready.length>1?'Save item '+(i+1):'Save to my phone';
+    $('#pSaveBox').appendChild(a);
+  });
+  $('#pSaveBox').hidden=false;
+}
+$('#pGo').addEventListener('click',async function(){
+  if(!ready)return;
+  if(!$('#pOut').value.trim()){$('#pOut').value=quickCaption();goSay('I have written a caption above. Check it, then tap Post it again.');try{$('#pOut').scrollIntoView({block:'center'})}catch(e){}return}
+  if(!$('#pOk').checked){goSay('First tick the box above to say the customer is happy for this work to be shown.',true);try{$('#pOk').scrollIntoView({block:'center'})}catch(e){}return}
+  copyNow();
+  if(!(navigator.canShare&&navigator.canShare({files:ready}))){
+    offerSaves();goSay('The share menu cannot open here. The caption is copied. Save the file, then add it to a new post in Facebook or Instagram.');return;
+  }
+  goSay('');
+  try{await navigator.share({files:ready});goSay('Caption copied. If you have not pasted it yet, press and hold the caption box and tap Paste.')}
+  catch(e){
+    if(e&&e.name==='AbortError'){goSay('Nothing was sent. Tap Post it to try again.');return}
+    offerSaves();goSay('The share menu did not open. The caption is copied. Save the file, then add it to a new post in Facebook or Instagram.',true);
+  }
+});
+// Claude answers in labelled parts. Only the caption and hashtags belong in the post.
+function captionFrom(t){
+  var parts={},k='';
+  String(t).split('\n').forEach(function(l){
+    var m=l.match(/^\s*(?:\d+[.)]\s*)?(caption|hashtags|short(?:er)? version|on-screen text)\b[^:]{0,30}:\s*(.*)$/i);
+    if(m){k=m[1].toLowerCase();parts[k]=m[2]?[m[2]]:[]}else if(k)parts[k].push(l);
+  });
+  var c=(parts.caption||[]).join('\n').trim(),h=(parts.hashtags||[]).join('\n').trim();
+  return c?c+(h?'\n\n'+h:''):'';
+}
 
 // ---------- Claude, called straight from the app (the user's own key, kept on this phone) ----------
 function aiCfg(){try{return JSON.parse(localStorage.getItem('mahmood_ai')||'{}')||{}}catch(e){return {}}}
@@ -10713,7 +10787,9 @@ async function writeIt(){
     content.push({type:'text',text:buildPrompt(true,frames)});
     say2('Claude is writing...');
     var out=await askClaude(content,1200);
-    $('#pAI').value=out;$('#pAIBox').hidden=false;say2('Done. Edit it if you like, then tap Copy.');
+    $('#pAI').value=out;$('#pAIBox').hidden=false;
+    var capt=captionFrom(out);if(capt)$('#pOut').value=capt;
+    say2(capt?'Done. The caption is in Your caption below, ready to post.':'Done. Copy the part you want into Your caption below.');
     try{$('#pAIBox').scrollIntoView({block:'center'})}catch(e){}
   }catch(e){say2((e&&e.friendly)||'Something went wrong. Try again.',true)}
   writing=false;btn.disabled=false;
